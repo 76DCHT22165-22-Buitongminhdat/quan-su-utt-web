@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học phần Quân sự UTT — Cổng Tài Liệu &amp; Luyện Thi Trực Tuyến</title>
+  <meta name="description" content="Cổng ôn tập đề cương và luyện thi trắc nghiệm trực tuyến môn Giáo dục Quốc phòng và An ninh dành cho sinh viên UTT." />
+
+  <!-- Google Fonts: Be Vietnam Pro (tối ưu dấu tiếng Việt hiện đại, dễ đọc) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Khởi tạo Dark Mode sớm tránh nháy sáng (FOUC) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('utt_qs_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          },
+          boxShadow: {
+            soft: '0 8px 30px -6px rgba(15, 23, 42, 0.06)',
+            card: '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    }
+    /* Hiệu ứng chuyển mượt cho Modal & View */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    @keyframes pulseSubtle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .badge-hot {
+      animation: pulseSubtle 2.4s ease-in-out infinite;
+    }
+    mark.hl {
+      background-color: #fef08a;
+      color: #713f12;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .dark mark.hl {
+      background-color: rgba(234, 179, 8, 0.35);
+      color: #fef08a;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+
+  <!-- ==================== 1. HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo bên trái -->
+      <button type="button" onclick="navigateToHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20 group-hover:scale-105 transition-transform">
+          <!-- Icon khiên & ngôi sao học phần quân sự -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polygon points="12 7.5 13.3 10.2 16.2 10.6 14.1 12.6 14.6 15.5 12 14.1 9.4 15.5 9.9 12.6 7.8 10.6 10.7 10.2 12 7.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Học phần Quân sự <span class="text-emerald-600 dark:text-emerald-400">UTT</span>
+          </span>
+          <span class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            Cổng đề cương &amp; luyện thi trực tuyến
+          </span>
+        </div>
+      </button>
+
+      <!-- Menu chính (Desktop) -->
+      <nav aria-label="Menu chính" class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/70 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+        <button type="button" data-nav="home" onclick="navigateToHome()"
+          class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm">
+          Trang chủ
+        </button>
+        <button type="button" data-nav="outline" onclick="openOutlineView('all')"
+          class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Đề cương
+        </button>
+        <button type="button" data-nav="tools" onclick="openModal('tools-modal')"
+          class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          Công cụ
+        </button>
+      </nav>
+
+      <!-- Khu vực bên phải: Dark/Light Mode + Đăng nhập + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <!-- Nút chuyển đổi Dark / Light Mode -->
+        <button type="button" id="theme-toggle-btn" onclick="toggleTheme()"
+          aria-label="Chuyển đổi chế độ Sáng / Tối"
+          title="Đổi giao diện Sáng / Tối"
+          class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+          <!-- Icon Mặt trời (hiện ở Dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Icon Mặt trăng (hiện ở Light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Nút Đăng nhập -->
+        <button type="button" id="login-header-btn" onclick="openModal('login-modal')"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          <span id="login-btn-label">Đăng nhập</span>
+        </button>
+
+        <!-- Nút mở menu trên điện thoại -->
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
+          aria-label="Mở menu điều hướng"
+          class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-1.5">
+      <button type="button" onclick="navigateToHome(); toggleMobileMenu(false);"
+        class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+        Trang chủ
+      </button>
+      <button type="button" onclick="openOutlineView('all'); toggleMobileMenu(false);"
+        class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+        Đề cương
+      </button>
+      <button type="button" onclick="openModal('tools-modal'); toggleMobileMenu(false);"
+        class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+        Công cụ tính điểm
+      </button>
+      <div class="pt-1 border-t border-slate-100 dark:border-slate-800 sm:hidden">
+        <button type="button" onclick="openModal('login-modal'); toggleMobileMenu(false);"
+          class="w-full py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-emerald-600 text-center">
+          Đăng nhập sinh viên
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. BREADCRUMB ==================== -->
+  <div class="border-b border-slate-200/60 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <button type="button" onclick="navigateToHome()" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors font-medium inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Trang chủ
+        </button>
+        <span class="text-slate-300 dark:text-slate-600 select-none">&gt;</span>
+        <button type="button" onclick="openOutlineView('all')" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors font-medium">
+          Đề cương
+        </button>
+        <span class="text-slate-300 dark:text-slate-600 select-none">&gt;</span>
+        <button type="button" onclick="navigateToHome()" class="text-slate-800 dark:text-slate-200 font-semibold hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+          Học phần quân sự
+        </button>
+        <span id="breadcrumb-sub-sep" class="hidden text-slate-300 dark:text-slate-600 select-none">&gt;</span>
+        <span id="breadcrumb-sub-label" class="hidden text-emerald-600 dark:text-emerald-400 font-semibold"></span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW A: TRANG CHỦ CỔNG TÀI LIỆU ==================== -->
+    <div id="home-view" class="space-y-7 animate-view">
+
+      <!-- 3. Banner thông báo bản quyền màu vàng nhạt -->
+      <section aria-label="Thông báo bản quyền"
+        class="rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200/90 dark:border-amber-800/60 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="space-y-1 text-sm leading-relaxed">
+            <h2 class="font-bold text-amber-900 dark:text-amber-200">
+              Lưu ý tôn trọng bản quyền giáo trình &amp; học liệu chính thống
+            </h2>
+            <p class="text-amber-800/90 dark:text-amber-200/85">
+              Website không đăng tải bản scan hay tệp PDF sao chép trái phép sách in. Khuyến khích sinh viên sử dụng
+              <strong class="font-semibold">Giáo trình Giáo dục Quốc phòng và An ninh</strong> hợp pháp tại thư viện trường và chỉ sử dụng cổng này để hệ thống hóa đề cương tóm tắt, luyện đề trắc nghiệm online phục vụ tự đánh giá kiến thức.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tiêu đề khu vực chính -->
+      <section class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Giáo dục Quốc phòng &amp; An ninh
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+              Tài liệu môn học
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Chọn hình thức ôn luyện phù hợp cho Học phần 1 &amp; Học phần 2
+          </p>
+        </div>
+
+        <!-- 4. Hai thẻ (Card) luyện tập nổi bật -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+          <!-- CARD 1: AZOTA -->
+          <article class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-6 sm:p-7 shadow-card hover:shadow-soft hover:border-blue-300/80 dark:hover:border-blue-700/70 transition-all flex flex-col justify-between">
+            <div class="space-y-4">
+              <!-- Nhãn nền tảng -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/70 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/60">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  Azota
+                </span>
+                <span class="text-xs font-medium text-slate-400 dark:text-slate-500">
+                  Chấm điểm tức thì
+                </span>
+              </div>
+
+              <!-- Tiêu đề Card 1 -->
+              <div class="space-y-2">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                  Luyện đề 2 học phần quân sự
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Bộ đề trắc nghiệm tổng hợp mô phỏng giao diện Azota quen thuộc, hỗ trợ chọn riêng Học phần 1 hoặc Học phần 2 để rèn phản xạ làm bài nhanh trước kỳ thi.
+                </p>
+              </div>
+
+              <!-- Thông tin tóm tắt -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  📚 Học phần 1 &amp; 2
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  ⏱️ 15 phút / lượt
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  ✅ Có giải thích đáp án
+                </span>
+              </div>
+            </div>
+
+            <!-- Nút hành động Card 1: Làm bài + Báo lỗi -->
+            <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="openModal('azota-modal')"
+                class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white shadow-sm shadow-blue-600/20 transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Làm bài
+              </button>
+
+              <button type="button" onclick="openModal('report-modal')"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+                <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                  <line x1="4" y1="22" x2="4" y2="15"></line>
+                </svg>
+                Báo lỗi
+              </button>
+            </div>
+          </article>
+
+          <!-- CARD 2: THI ONLINE (NHÃN HOT) -->
+          <article class="relative rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-500/30 dark:border-emerald-500/30 p-6 sm:p-7 shadow-card hover:shadow-soft hover:border-emerald-500/60 transition-all flex flex-col justify-between">
+            <div class="space-y-4">
+              <!-- Top badges: Thi online + Nhãn Hot -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  Thi online
+                </span>
+
+                <span class="badge-hot inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-sm shadow-rose-500/25">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2c1.5 3.5 4 5.5 4 9a4 4 0 1 1-8 0c0-1.5.6-3 1.5-4.2-.2 1.4.7 2.2 1.5 2.2.8 0 1.5-.8 1-3.2C11.7 4.4 12 2 12 2zm0 19a7 7 0 0 0 7-7c0-3.7-2.4-6.8-5.5-8.6.4 1.6.1 3.1-.8 4.1-.5-1.1-1.3-1.9-2.4-2.3C8.1 9.1 5 11.7 5 14a7 7 0 0 0 7 7z"/>
+                  </svg>
+                  Hot
+                </span>
+              </div>
+
+              <!-- Tiêu đề Card 2 -->
+              <div class="space-y-1.5">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                  Thi online Học phần 1+2 quân sự - Không giới hạn số lần làm bài
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Phòng thi bấm giờ tự động 15 phút ngay trên web, chấm điểm chi tiết đúng/sai sau khi nộp và tra cứu đề cương trực tuyến.
+                </p>
+              </div>
+
+              <!-- 2 Hàng lựa chọn: Học phần 1 & Học phần 2 -->
+              <div class="space-y-3 pt-1">
+                <!-- Hàng 1: Học phần 1 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700/70 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">HP1</span>
+                      <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Học phần 1</h4>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                      Đường lối quốc phòng và an ninh của Đảng
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button type="button" onclick="startExam('hp1', 'Thi online')"
+                      class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-all">
+                      Thi ngay
+                    </button>
+                    <button type="button" onclick="openOutlineView('hp1')"
+                      class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 underline decoration-emerald-500/40 underline-offset-4 px-1.5 py-1.5">
+                      Xem đề cương online
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Hàng 2: Học phần 2 -->
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700/70 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-300">HP2</span>
+                      <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Học phần 2</h4>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                      Công tác quốc phòng và an ninh
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button type="button" onclick="startExam('hp2', 'Thi online')"
+                      class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-all">
+                      Thi ngay
+                    </button>
+                    <button type="button" onclick="openOutlineView('hp2')"
+                      class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 underline decoration-emerald-500/40 underline-offset-4 px-1.5 py-1.5">
+                      Xem đề cương online
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW B: PHÒNG THI TRẮC NGHIỆM (ẨN MẶC ĐỊNH) ==================== -->
+    <section id="exam-view" class="hidden space-y-6 animate-view" aria-label="Phòng thi trắc nghiệm trực tuyến">
+      <!-- Thanh điều khiển trên cùng của Phòng thi -->
+      <div class="sticky top-[68px] z-30 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-4 shadow-soft flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="navigateToHome()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Quay lại trang chủ
+          </button>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="exam-mode-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">
+                Thi online
+              </span>
+              <h2 id="exam-module-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                Học phần 1
+              </h2>
+            </div>
+            <p id="exam-module-subtitle" class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">
+              Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam
+            </p>
+          </div>
+        </div>
+
+        <!-- Đồng hồ đếm ngược 15 phút & Nút nộp bài -->
+        <div class="flex items-center gap-3 ml-auto">
+          <div id="exam-timer-box" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-mono text-sm sm:text-base font-bold">
+            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="exam-timer-text">15:00</span>
+          </div>
+
+          <button type="button" id="exam-submit-top-btn" onclick="submitExam(false)"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-colors">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Khung kết quả chấm điểm (hiện sau khi nộp bài) -->
+      <div id="exam-result-banner" class="hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-500/50 p-6 shadow-soft">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <span id="exam-result-tag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+              Đã hoàn thành bài thi
+            </span>
+            <h3 id="exam-result-heading" class="text-2xl font-extrabold text-slate-900 dark:text-white">
+              Kết quả: 0/10 câu đúng (0.0 điểm)
+            </h3>
+            <p id="exam-result-message" class="text-sm text-slate-600 dark:text-slate-400">
+              Xem chi tiết các câu trả lời đúng (màu xanh) và câu trả lời sai (màu đỏ) ở danh sách bên dưới.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" onclick="restartCurrentExam()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+              Làm lại đề này
+            </button>
+            <button type="button" onclick="openOutlineFromExam()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              Xem đề cương
+            </button>
+            <button type="button" onclick="navigateToHome()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+              Về trang chủ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bố cục Phòng thi: Cột câu hỏi + Bảng điều hướng câu hỏi -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Danh sách câu hỏi trắc nghiệm -->
+        <div id="exam-questions-list" class="lg:col-span-8 space-y-4"></div>
+
+        <!-- Bảng tiến độ câu hỏi (Sidebar) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-36 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-5 shadow-card space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Bảng câu hỏi</h3>
+            <span id="exam-progress-text" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              Đã chọn 0/10
+            </span>
+          </div>
+
+          <div id="exam-palette-grid" class="grid grid-cols-5 gap-2"></div>
+
+          <!-- Chú thích màu sắc -->
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đã chọn / Đúng
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Trả lời sai
+            </div>
+          </div>
+
+          <button type="button" id="exam-submit-side-btn" onclick="submitExam(false)"
+            class="w-full py-3 rounded-2xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-colors">
+            Nộp bài &amp; Chấm điểm
+          </button>
+
+          <button type="button" onclick="navigateToHome()"
+            class="w-full py-2.5 rounded-2xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            ← Quay lại trang chủ
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW C: CHẾ ĐỘ XEM ĐỀ CƯƠNG ONLINE (ẨN MẶC ĐỊNH) ==================== -->
+    <section id="outline-view" class="hidden space-y-6 animate-view" aria-label="Xem đề cương trực tuyến">
+      <!-- Header Đề cương -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-5 sm:p-6 shadow-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <button type="button" onclick="navigateToHome()"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline mb-1">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Quay lại trang chủ
+            </button>
+            <h2 id="outline-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              Đề cương ôn tập Học phần Quân sự
+            </h2>
+            <p id="outline-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Danh sách câu hỏi ôn tập kèm đáp án đúng và giải thích ngắn gọn.
+            </p>
+          </div>
+
+          <!-- Nút chuyển sang Thi ngay học phần đang xem -->
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <button type="button" id="outline-quick-exam-btn" onclick="startExamFromOutline()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+              Thi thử ngay
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc Học phần + Ô tìm kiếm từ khóa -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <!-- Tabs chọn Học phần -->
+          <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start">
+            <button type="button" data-outline-tab="hp1" onclick="setOutlineFilter('hp1')"
+              class="outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              Học phần 1
+            </button>
+            <button type="button" data-outline-tab="hp2" onclick="setOutlineFilter('hp2')"
+              class="outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              Học phần 2
+            </button>
+            <button type="button" data-outline-tab="all" onclick="setOutlineFilter('all')"
+              class="outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              Tất cả (HP1 + HP2)
+            </button>
+          </div>
+
+          <!-- Ô tìm kiếm từ khóa -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="outline-search-input" oninput="renderOutlineQuestions()"
+              placeholder="Tìm từ khóa câu hỏi hoặc đáp án (VD: lãnh hải, biên phòng...)"
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all" />
+            <button type="button" id="outline-clear-search" onclick="clearOutlineSearch()"
+              aria-label="Xóa từ khóa tìm kiếm"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center justify-center">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span id="outline-count-label">Hiển thị 10 câu hỏi</span>
+          <span>Đáp án đúng được tô nổi bật màu xanh lá</span>
+        </div>
+      </div>
+
+      <!-- Danh sách câu hỏi đề cương kèm đáp án đúng -->
+      <div id="outline-questions-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 5. FOOTER & NÚT ỦNG HỘ WEB ==================== -->
+  <footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="text-sm font-bold text-slate-800 dark:text-slate-200">
+          Học phần Quân sự UTT • Cổng ôn tập sinh viên
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Xây dựng phi lợi nhuận phục vụ sinh viên ôn luyện lý thuyết GDQP-AN hợp pháp &amp; hiệu quả.
+        </p>
+      </div>
+
+      <!-- Nút "Ủng hộ web" ở chân trang -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openModal('donate-modal')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-sm shadow-emerald-600/20 active:scale-[0.99] transition-all">
+          <svg class="w-4 h-4 text-rose-200" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          Ủng hộ web
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- MODAL 1: Chọn Học phần 1 hoặc Học phần 2 (Khi bấm nút "Làm bài" ở Card 1 Azota) -->
+  <div id="azota-modal" role="dialog" aria-modal="true" aria-labelledby="azota-modal-title"
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-5 animate-view">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+            Luyện đề Azota
+          </span>
+          <h3 id="azota-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">
+            Chọn học phần muốn làm bài
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Hệ thống sẽ mở đề trắc nghiệm 15 phút tương ứng với học phần bạn chọn.
+          </p>
+        </div>
+        <button type="button" onclick="closeModal('azota-modal')" aria-label="Đóng hộp thoại"
+          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Lựa chọn Học phần 1 -->
+        <button type="button" onclick="closeModal('azota-modal'); startExam('hp1', 'Azota');"
+          class="w-full text-left rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 bg-slate-50/80 hover:bg-blue-50/50 dark:bg-slate-800/70 dark:hover:bg-blue-950/30 p-4 transition-all group flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/70 dark:text-blue-300">HP1</span>
+              <span class="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">Học phần 1</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Đường lối quốc phòng và an ninh của Đảng • 10 câu / 15 phút
+            </p>
+          </div>
+          <span class="text-blue-600 dark:text-blue-400 font-bold text-sm shrink-0">Bắt đầu →</span>
+        </button>
+
+        <!-- Lựa chọn Học phần 2 -->
+        <button type="button" onclick="closeModal('azota-modal'); startExam('hp2', 'Azota');"
+          class="w-full text-left rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 bg-slate-50/80 hover:bg-blue-50/50 dark:bg-slate-800/70 dark:hover:bg-blue-950/30 p-4 transition-all group flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-300">HP2</span>
+              <span class="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">Học phần 2</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Công tác quốc phòng và an ninh • 10 câu / 15 phút
+            </p>
+          </div>
+          <span class="text-blue-600 dark:text-blue-400 font-bold text-sm shrink-0">Bắt đầu →</span>
+        </button>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeModal('azota-modal')"
+          class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Ủng hộ duy trì web (Hiển thị mã QR từ assets/qr-bank.svg) -->
+  <div id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title"
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl text-center space-y-4 animate-view">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
+          💚 Ủng hộ duy trì web
+        </span>
+        <button type="button" onclick="closeModal('donate-modal')" aria-label="Đóng hộp thoại"
+          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-1">
+        <h3 id="donate-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">
+          Cảm ơn bạn đã đồng hành!
+        </h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Mọi đóng góp nhỏ đều giúp nhóm sinh viên UTT duy trì tên miền, máy chủ ổn định và cập nhật ngân hàng câu hỏi miễn phí cho các khóa sau.
+        </p>
+      </div>
+
+      <!-- Ảnh mã QR từ assets/qr-bank.svg -->
+      <div class="mx-auto w-60 h-60 rounded-2xl bg-slate-50 dark:bg-slate-800 p-2.5 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center">
+        <img src="assets/qr-bank.svg" alt="Mã QR ngân hàng ủng hộ duy trì web Học phần Quân sự UTT" class="w-full h-full object-contain rounded-xl" />
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 p-3 text-xs space-y-1">
+        <p class="font-bold text-slate-800 dark:text-slate-200">QUỸ DUY TRÌ WEB HỌC TẬP UTT</p>
+        <p class="text-slate-500 dark:text-slate-400">Nội dung: <span class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">UNGHO QS UTT</span></p>
+      </div>
+
+      <button type="button" onclick="closeModal('donate-modal')"
+        class="w-full py-2.5 rounded-2xl text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors">
+        Chúc bạn ôn thi đạt điểm A+!
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Báo lỗi câu hỏi / tài liệu -->
+  <div id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title"
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4 animate-view">
+      <div class="flex items-center justify-between">
+        <h3 id="report-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">
+          Báo lỗi đề thi / đáp án
+        </h3>
+        <button type="button" onclick="closeModal('report-modal')" aria-label="Đóng hộp thoại"
+          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <form id="report-form" onsubmit="handleReportSubmit(event)" class="space-y-3.5">
+        <div>
+          <label for="report-module" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Học phần gặp lỗi</label>
+          <select id="report-module" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+            <option value="Học phần 1">Học phần 1 — Đường lối QP &amp; AN</option>
+            <option value="Học phần 2">Học phần 2 — Công tác QP &amp; AN</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="report-detail" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mô tả chi tiết câu hỏi hoặc lỗi hiển thị</label>
+          <textarea id="report-detail" rows="3" required placeholder="Ví dụ: Câu số 4 Học phần 1 cần bổ sung giải thích rõ hơn..."
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('report-modal')"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Hủy
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
+            Gửi báo lỗi
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Công cụ tính điểm Học phần Quân sự (Menu "Công cụ") -->
+  <div id="tools-modal" role="dialog" aria-modal="true" aria-labelledby="tools-modal-title"
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4 animate-view">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Tiện ích sinh viên UTT</span>
+          <h3 id="tools-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">
+            Tính điểm tổng kết Học phần Quân sự
+          </h3>
+        </div>
+        <button type="button" onclick="closeModal('tools-modal')" aria-label="Đóng hộp thoại"
+          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <label for="score-cc" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Chuyên cần (10%)</label>
+          <input id="score-cc" type="number" min="0" max="10" step="0.1" value="9.0" oninput="calculateCourseGrade()"
+            class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+        </div>
+        <div>
+          <label for="score-gk" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Giữa kỳ (20%)</label>
+          <input id="score-gk" type="number" min="0" max="10" step="0.1" value="8.0" oninput="calculateCourseGrade()"
+            class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+        </div>
+        <div>
+          <label for="score-ck" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Cuối kỳ (70%)</label>
+          <input id="score-ck" type="number" min="0" max="10" step="0.1" value="8.5" oninput="calculateCourseGrade()"
+            class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+        </div>
+      </div>
+
+      <div id="grade-calc-output" class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 p-4 text-center space-y-1">
+        <p class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">Điểm tổng kết dự kiến</p>
+        <p class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">8.5 — Điểm chữ A</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Đạt điều kiện cấp chứng chỉ GDQP-AN (từ 5.0 trở lên)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Đăng nhập sinh viên -->
+  <div id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title"
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4 animate-view">
+      <div class="flex items-center justify-between">
+        <h3 id="login-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">
+          Đăng nhập sinh viên UTT
+        </h3>
+        <button type="button" onclick="closeModal('login-modal')" aria-label="Đóng hộp thoại"
+          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+      <form onsubmit="handleDemoLogin(event)" class="space-y-3">
+        <div>
+          <label for="student-id-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mã số sinh viên / Email</label>
+          <input id="student-id-input" type="text" required placeholder="VD: 73DCTT22105"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+        </div>
+        <div>
+          <label for="student-pw-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mật khẩu</label>
+          <input id="student-pw-input" type="password" required placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+        </div>
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+          Đăng nhập
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nhẹ nhàng góc dưới -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-xs rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+  <!-- ==================== SCRIPTS: LIÊN KẾT DỮ LIỆU & LOGIC ==================== -->
+  <script src="js/data.js"></script>
+  <script>
+    // Trạng thái ứng dụng
+    const state = {
+      currentView: 'home', // 'home' | 'exam' | 'outline'
+      outlineFilter: 'hp1', // 'hp1' | 'hp2' | 'all'
+      exam: {
+        moduleId: 'hp1',
+        sourceLabel: 'Thi online',
+        questions: [],
+        answers: {},       // { [questionIndex]: selectedOptionIndex }
+        submitted: false,
+        remainingSeconds: 15 * 60,
+        timerId: null
+      }
+    };
+
+    const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+    // ==================== DARK / LIGHT MODE ====================
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      try {
+        localStorage.setItem('utt_qs_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // ==================== MOBILE MENU & MODALS ====================
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.remove('hidden');
+      if (modalId === 'tools-modal') calculateCourseGrade();
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.add('hidden');
+    }
+
+    // Đóng modal khi click ra nền mờ hoặc bấm phím Escape
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.add('hidden');
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+      }
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-box');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // ==================== ĐIỀU HƯỚNG VIEW & BREADCRUMB ====================
+    function stopExamTimer() {
+      if (state.exam.timerId) {
+        clearInterval(state.exam.timerId);
+        state.exam.timerId = null;
+      }
+    }
+
+    function updateNavHighlight(activeTab) {
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-nav') === activeTab;
+        if (isTarget) {
+          btn.className = 'nav-item px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm';
+        } else {
+          btn.className = 'nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+    }
+
+    function setBreadcrumbSub(label) {
+      const sep = document.getElementById('breadcrumb-sub-sep');
+      const txt = document.getElementById('breadcrumb-sub-label');
+      if (label) {
+        sep.classList.remove('hidden');
+        txt.classList.remove('hidden');
+        txt.textContent = label;
+      } else {
+        sep.classList.add('hidden');
+        txt.classList.add('hidden');
+        txt.textContent = '';
+      }
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      document.getElementById('home-view').classList.toggle('hidden', viewName !== 'home');
+      document.getElementById('exam-view').classList.toggle('hidden', viewName !== 'exam');
+      document.getElementById('outline-view').classList.toggle('hidden', viewName !== 'outline');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToHome() {
+      stopExamTimer();
+      setBreadcrumbSub('');
+      updateNavHighlight('home');
+      switchView('home');
+    }
+
+    // ==================== PHÒNG THI TRẮC NGHIỆM (15 PHÚT) ====================
+    function getModuleData(moduleId) {
+      const data = window.STUDY_PORTAL_DATA && window.STUDY_PORTAL_DATA.modules;
+      return (data && data[moduleId]) ? data[moduleId] : null;
+    }
+
+    function startExam(moduleId, sourceLabel) {
+      const mod = getModuleData(moduleId);
+      if (!mod) {
+        showToast('Không tìm thấy dữ liệu câu hỏi trong js/data.js!');
+        return;
+      }
+
+      stopExamTimer();
+
+      state.exam.moduleId = moduleId;
+      state.exam.sourceLabel = sourceLabel || 'Thi online';
+      state.exam.questions = mod.questions.slice();
+      state.exam.answers = {};
+      state.exam.submitted = false;
+      state.exam.remainingSeconds = (mod.durationMinutes || 15) * 60;
+
+      // Cập nhật tiêu đề phòng thi
+      document.getElementById('exam-mode-badge').textContent = state.exam.sourceLabel;
+      document.getElementById('exam-module-title').textContent = mod.name;
+      document.getElementById('exam-module-subtitle').textContent = mod.fullTitle;
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      document.getElementById('exam-submit-top-btn').classList.remove('hidden');
+      document.getElementById('exam-submit-side-btn').classList.remove('hidden');
+
+      setBreadcrumbSub(state.exam.sourceLabel + ' • ' + mod.name);
+      updateNavHighlight('home');
+      switchView('exam');
+
+      renderExamQuestions();
+      renderExamPalette();
+      updateTimerUI();
+
+      state.exam.timerId = setInterval(() => {
+        state.exam.remainingSeconds -= 1;
+        updateTimerUI();
+        if (state.exam.remainingSeconds <= 0) {
+          stopExamTimer();
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function restartCurrentExam() {
+      startExam(state.exam.moduleId, state.exam.sourceLabel);
+    }
+
+    function openOutlineFromExam() {
+      openOutlineView(state.exam.moduleId);
+    }
+
+    function updateTimerUI() {
+      const secs = Math.max(0, state.exam.remainingSeconds);
+      const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+      const ss = String(secs % 60).padStart(2, '0');
+      const timerText = document.getElementById('exam-timer-text');
+      const timerBox = document.getElementById('exam-timer-box');
+      timerText.textContent = mm + ':' + ss;
+
+      if (secs <= 60 && !state.exam.submitted) {
+        timerBox.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-mono text-sm sm:text-base font-bold';
+      } else if (secs <= 180 && !state.exam.submitted) {
+        timerBox.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-mono text-sm sm:text-base font-bold';
+      } else {
+        timerBox.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-mono text-sm sm:text-base font-bold';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function selectExamOption(qIndex, optIndex) {
+      if (state.exam.submitted) return;
+      state.exam.answers[qIndex] = optIndex;
+      renderExamQuestions();
+      renderExamPalette();
+    }
+
+    function scrollToQuestion(qIndex) {
+      const card = document.getElementById('exam-q-card-' + qIndex);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById('exam-questions-list');
+      const { questions, answers, submitted } = state.exam;
+
+      container.innerHTML = questions.map((q, qIdx) => {
+        const userChoice = answers[qIdx];
+        const hasChoice = typeof userChoice === 'number';
+        const isCorrect = hasChoice && userChoice === q.correctIndex;
+
+        let statusBadge = '';
+        let cardBorder = 'border-slate-200/85 dark:border-slate-800';
+
+        if (submitted) {
+          if (isCorrect) {
+            cardBorder = 'border-emerald-400/80 dark:border-emerald-600/70';
+            statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">✓ Chính xác</span>';
+          } else if (hasChoice) {
+            cardBorder = 'border-rose-400/80 dark:border-rose-600/70';
+            statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-300">✕ Chọn sai</span>';
+          } else {
+            cardBorder = 'border-amber-300/80 dark:border-amber-700/70';
+            statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-300">Chưa chọn đáp án</span>';
+          }
+        } else if (hasChoice) {
+          statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Đã chọn ' + OPTION_LETTERS[userChoice] + '</span>';
+        }
+
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          const isSelected = userChoice === optIdx;
+          const isRightAnswer = q.correctIndex === optIdx;
+
+          let btnStyle = 'border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 hover:border-emerald-400 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-200';
+          let letterStyle = 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-600';
+          let rightNote = '';
+
+          if (!submitted && isSelected) {
+            btnStyle = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/45 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500/40';
+            letterStyle = 'bg-emerald-600 text-white border-emerald-600';
+          } else if (submitted) {
+            if (isRightAnswer) {
+              // Tô màu xanh đáp án đúng
+              btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/55 text-emerald-950 dark:text-emerald-100 font-semibold';
+              letterStyle = 'bg-emerald-600 text-white border-emerald-600';
+              rightNote = '<span class="ml-auto text-xs font-bold text-emerald-700 dark:text-emerald-300 shrink-0">Đáp án đúng</span>';
+            } else if (isSelected && !isRightAnswer) {
+              // Tô màu đỏ đáp án chọn sai
+              btnStyle = 'border-rose-500 bg-rose-50 dark:bg-rose-950/55 text-rose-950 dark:text-rose-100';
+              letterStyle = 'bg-rose-600 text-white border-rose-600';
+              rightNote = '<span class="ml-auto text-xs font-bold text-rose-700 dark:text-rose-300 shrink-0">Bạn chọn</span>';
+            } else {
+              btnStyle = 'border-slate-200/70 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30 text-slate-500 dark:text-slate-400 opacity-75';
+            }
+          }
+
+          return `
+            <button type="button"
+              ${submitted ? 'disabled' : ''}
+              onclick="selectExamOption(${qIdx}, ${optIdx})"
+              class="w-full text-left p-3.5 rounded-2xl border ${btnStyle} transition-all flex items-start sm:items-center gap-3">
+              <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${letterStyle}">
+                ${OPTION_LETTERS[optIdx]}
+              </span>
+              <span class="text-sm leading-relaxed flex-1">${escapeHtml(optText)}</span>
+              ${rightNote}
+            </button>
+          `;
+        }).join('');
+
+        const explanationHtml = submitted && q.explanation ? `
+          <div class="mt-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 p-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong class="text-slate-800 dark:text-slate-100">Giải thích:</strong> ${escapeHtml(q.explanation)}
+          </div>
+        ` : '';
+
+        return `
+          <article id="exam-q-card-${qIdx}" class="rounded-3xl bg-white dark:bg-slate-900 border ${cardBorder} p-5 sm:p-6 shadow-card transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                  Câu ${qIdx + 1}
+                </span>
+                ${q.topic ? `<span class="text-xs text-slate-400 dark:text-slate-500">${escapeHtml(q.topic)}</span>` : ''}
+              </div>
+              ${statusBadge}
+            </div>
+
+            <h4 class="text-base font-bold text-slate-900 dark:text-white leading-relaxed mb-4">
+              ${escapeHtml(q.question)}
+            </h4>
+
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${explanationHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderExamPalette() {
+      const grid = document.getElementById('exam-palette-grid');
+      const progressText = document.getElementById('exam-progress-text');
+      const { questions, answers, submitted } = state.exam;
+      const answeredCount = Object.keys(answers).length;
+
+      progressText.textContent = `Đã chọn ${answeredCount}/${questions.length}`;
+
+      grid.innerHTML = questions.map((q, idx) => {
+        const choice = answers[idx];
+        const hasChoice = typeof choice === 'number';
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+
+        if (!submitted && hasChoice) {
+          cls = 'bg-emerald-600 text-white font-bold shadow-sm';
+        } else if (submitted) {
+          if (hasChoice && choice === q.correctIndex) {
+            cls = 'bg-emerald-600 text-white font-bold';
+          } else {
+            cls = 'bg-rose-500 text-white font-bold';
+          }
+        }
+
+        return `
+          <button type="button" onclick="scrollToQuestion(${idx})"
+            class="h-9 rounded-xl text-xs font-semibold transition-colors ${cls}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function submitExam(isAutoTimeout) {
+      if (state.exam.submitted) return;
+      stopExamTimer();
+      state.exam.submitted = true;
+
+      const { questions, answers } = state.exam;
+      let correctCount = 0;
+      questions.forEach((q, idx) => {
+        if (answers[idx] === q.correctIndex) correctCount += 1;
+      });
+
+      const total = questions.length || 1;
+      const score10 = ((correctCount / total) * 10).toFixed(1);
+
+      document.getElementById('exam-submit-top-btn').classList.add('hidden');
+      document.getElementById('exam-submit-side-btn').classList.add('hidden');
+
+      const banner = document.getElementById('exam-result-banner');
+      const tag = document.getElementById('exam-result-tag');
+      const heading = document.getElementById('exam-result-heading');
+      const msg = document.getElementById('exam-result-message');
+
+      tag.textContent = isAutoTimeout
+        ? '⏰ Hết thời gian 15 phút — Tự động nộp bài'
+        : '✅ Đã nộp bài và chấm điểm thành công';
+      heading.textContent = `Kết quả: ${correctCount}/${total} câu đúng (${score10} / 10 điểm)`;
+
+      if (correctCount / total >= 0.8) {
+        msg.textContent = 'Xuất sắc! Bạn đã nắm rất chắc kiến thức trọng tâm của học phần này.';
+      } else if (correctCount / total >= 0.5) {
+        msg.textContent = 'Khá tốt! Hãy xem lại các câu tô đỏ bên dưới để củng cố phần kiến thức còn nhầm lẫn.';
+      } else {
+        msg.textContent = 'Bạn nên ôn lại mục Đề cương online để nắm vững từ khóa trước khi làm lại đề nhé.';
+      }
+
+      banner.classList.remove('hidden');
+      renderExamQuestions();
+      renderExamPalette();
+      updateTimerUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== CHẾ ĐỘ XEM ĐỀ CƯƠNG ONLINE & TÌM KIẾM ====================
+    function openOutlineView(filterId) {
+      stopExamTimer();
+      state.outlineFilter = filterId || 'all';
+      document.getElementById('outline-search-input').value = '';
+      document.getElementById('outline-clear-search').classList.add('hidden');
+
+      updateNavHighlight('outline');
+      switchView('outline');
+      syncOutlineTabsUI();
+      renderOutlineQuestions();
+    }
+
+    function setOutlineFilter(filterId) {
+      state.outlineFilter = filterId;
+      syncOutlineTabsUI();
+      renderOutlineQuestions();
+    }
+
+    function syncOutlineTabsUI() {
+      const filter = state.outlineFilter;
+      document.querySelectorAll('.outline-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-outline-tab') === filter;
+        if (active) {
+          btn.className = 'outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm';
+        } else {
+          btn.className = 'outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+
+      const titleEl = document.getElementById('outline-title');
+      const subEl = document.getElementById('outline-subtitle');
+      const quickExamBtn = document.getElementById('outline-quick-exam-btn');
+
+      if (filter === 'hp1') {
+        const m = getModuleData('hp1');
+        titleEl.textContent = 'Đề cương online — ' + (m ? m.name : 'Học phần 1');
+        subEl.textContent = m ? m.fullTitle : '';
+        quickExamBtn.textContent = 'Thi ngay Học phần 1';
+        setBreadcrumbSub('Đề cương Học phần 1');
+      } else if (filter === 'hp2') {
+        const m = getModuleData('hp2');
+        titleEl.textContent = 'Đề cương online — ' + (m ? m.name : 'Học phần 2');
+        subEl.textContent = m ? m.fullTitle : '';
+        quickExamBtn.textContent = 'Thi ngay Học phần 2';
+        setBreadcrumbSub('Đề cương Học phần 2');
+      } else {
+        titleEl.textContent = 'Đề cương tổng hợp Học phần 1 & 2 Quân sự';
+        subEl.textContent = 'Tra cứu nhanh toàn bộ ngân hàng câu hỏi kèm đáp án đúng và giải thích.';
+        quickExamBtn.textContent = 'Chọn học phần thi thử';
+        setBreadcrumbSub('Đề cương tổng hợp');
+      }
+    }
+
+    function startExamFromOutline() {
+      if (state.outlineFilter === 'hp1' || state.outlineFilter === 'hp2') {
+        startExam(state.outlineFilter, 'Thi online');
+      } else {
+        openModal('azota-modal');
+      }
+    }
+
+    function clearOutlineSearch() {
+      const input = document.getElementById('outline-search-input');
+      input.value = '';
+      renderOutlineQuestions();
+      input.focus();
+    }
+
+    function highlightKeyword(text, rawQuery) {
+      const str = String(text);
+      if (!rawQuery) return escapeHtml(str);
+      const escapedRegex = rawQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escapedRegex, 'gi');
+      let result = '';
+      let lastIdx = 0;
+      let match;
+      while ((match = regex.exec(str)) !== null) {
+        result += escapeHtml(str.slice(lastIdx, match.index));
+        result += '<mark class="hl">' + escapeHtml(match[0]) + '</mark>';
+        lastIdx = regex.lastIndex;
+        if (match[0].length === 0) break;
+      }
+      result += escapeHtml(str.slice(lastIdx));
+      return result;
+    }
+
+    function renderOutlineQuestions() {
+      const container = document.getElementById('outline-questions-container');
+      const countLabel = document.getElementById('outline-count-label');
+      const searchInput = document.getElementById('outline-search-input');
+      const clearBtn = document.getElementById('outline-clear-search');
+
+      const query = (searchInput.value || '').trim();
+      clearBtn.classList.toggle('hidden', query.length === 0);
+
+      const modulesObj = (window.STUDY_PORTAL_DATA && window.STUDY_PORTAL_DATA.modules) || {};
+      let pool = [];
+
+      if (state.outlineFilter === 'hp1' && modulesObj.hp1) {
+        pool = modulesObj.hp1.questions.map((q) => ({ ...q, moduleBadge: 'HP1' }));
+      } else if (state.outlineFilter === 'hp2' && modulesObj.hp2) {
+        pool = modulesObj.hp2.questions.map((q) => ({ ...q, moduleBadge: 'HP2' }));
+      } else {
+        if (modulesObj.hp1) pool = pool.concat(modulesObj.hp1.questions.map((q) => ({ ...q, moduleBadge: 'HP1' })));
+        if (modulesObj.hp2) pool = pool.concat(modulesObj.hp2.questions.map((q) => ({ ...q, moduleBadge: 'HP2' })));
+      }
+
+      const normQuery = query.toLowerCase();
+      const filtered = normQuery
+        ? pool.filter((item) => {
+            const inQ = item.question.toLowerCase().includes(normQuery);
+            const inTopic = (item.topic || '').toLowerCase().includes(normQuery);
+            const inExp = (item.explanation || '').toLowerCase().includes(normQuery);
+            const inOpts = item.options.some((o) => o.toLowerCase().includes(normQuery));
+            return inQ || inTopic || inExp || inOpts;
+          })
+        : pool;
+
+      countLabel.textContent = query
+        ? `Tìm thấy ${filtered.length} / ${pool.length} câu hỏi khớp từ khóa "${query}"`
+        : `Hiển thị ${filtered.length} câu hỏi kèm đáp án đúng`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+            <p class="text-base font-bold text-slate-800 dark:text-slate-200">Không tìm thấy câu hỏi phù hợp</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Hãy thử từ khóa ngắn gọn hơn (ví dụ: "quốc phòng", "biên giới", "mạng", "dân tộc").</p>
+            <button type="button" onclick="clearOutlineSearch()"
+              class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">
+              Xóa bộ lọc tìm kiếm
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q, idx) => {
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          const isCorrect = optIdx === q.correctIndex;
+          const rowClass = isCorrect
+            ? 'border-emerald-500/80 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 font-semibold'
+            : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/35 text-slate-600 dark:text-slate-300';
+          const badgeClass = isCorrect
+            ? 'bg-emerald-600 text-white'
+            : 'bg-white dark:bg-slate-700 text-slate-500 dark:text-slate-300 border border-slate-200 dark:border-slate-600';
+
+          return `
+            <div class="p-3 rounded-2xl border ${rowClass} flex items-start sm:items-center gap-3">
+              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${badgeClass}">
+                ${OPTION_LETTERS[optIdx]}
+              </span>
+              <span class="text-sm leading-relaxed flex-1">${highlightKeyword(optText, query)}</span>
+              ${isCorrect ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white shrink-0">✓ Đáp án đúng</span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-5 sm:p-6 shadow-card space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">
+                  ${q.moduleBadge}
+                </span>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Câu ${idx + 1}</span>
+                ${q.topic ? `<span class="text-xs text-slate-400 dark:text-slate-500">• ${highlightKeyword(q.topic, query)}</span>` : ''}
+              </div>
+            </div>
+
+            <h3 class="text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+              ${highlightKeyword(q.question, query)}
+            </h3>
+
+            <div class="space-y-2">
+              ${optionsHtml}
+            </div>
+
+            ${q.explanation ? `
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60 p-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong class="text-slate-800 dark:text-slate-100">Ghi nhớ:</strong> ${highlightKeyword(q.explanation, query)}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== TIỆN ÍCH PHỤ: BÁO LỖI, TÍNH ĐIỂM, ĐĂNG NHẬP ====================
+    function handleReportSubmit(e) {
+      e.preventDefault();
+      const mod = document.getElementById('report-module').value;
+      document.getElementById('report-detail').value = '';
+      closeModal('report-modal');
+      showToast('Đã ghi nhận góp ý cho ' + mod + '. Cảm ơn bạn!');
+    }
+
+    function calculateCourseGrade() {
+      const cc = Math.min(10, Math.max(0, parseFloat(document.getElementById('score-cc').value) || 0));
+      const gk = Math.min(10, Math.max(0, parseFloat(document.getElementById('score-gk').value) || 0));
+      const ck = Math.min(10, Math.max(0, parseFloat(document.getElementById('score-ck').value) || 0));
+      const total = +(cc * 0.1 + gk * 0.2 + ck * 0.7).toFixed(1);
+
+      let letter = 'F';
+      if (total >= 8.5) letter = 'A';
+      else if (total >= 7.0) letter = 'B';
+      else if (total >= 5.5) letter = 'C';
+      else if (total >= 4.0) letter = 'D';
+
+      const passed = total >= 5.0;
+      const box = document.getElementById('grade-calc-output');
+      box.innerHTML = `
+        <p class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">Điểm tổng kết dự kiến (10% - 20% - 70%)</p>
+        <p class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">${total.toFixed(1)} — Điểm chữ ${letter}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          ${passed ? '✅ Đủ điều kiện xét cấp chứng chỉ GDQP-AN' : '⚠️ Cần cải thiện điểm thi cuối kỳ (yêu cầu trung bình ≥ 5.0)'}
+        </p>
+      `;
+    }
+
+    function handleDemoLogin(e) {
+      e.preventDefault();
+      const code = document.getElementById('student-id-input').value.trim();
+      if (!code) return;
+      document.getElementById('login-btn-label').textContent = code.toUpperCase();
+      closeModal('login-modal');
+      showToast('Xin chào sinh viên ' + code.toUpperCase() + '!');
+    }
+  </script>
+</body>
+</html>
