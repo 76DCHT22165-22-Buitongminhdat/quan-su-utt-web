@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Học phần Quân sự UTT — Cổng Tài Liệu &amp; Luyện Thi Trực Tuyến</title>
-  <meta name="description" content="Cổng ôn tập đề cương và luyện thi trắc nghiệm trực tuyến môn Giáo dục Quốc phòng và An ninh dành cho sinh viên UTT." />
+  <title>Cổng Học Liệu UTT — Đề cương, Luyện thi &amp; Bài giảng</title>
+  <meta name="description" content="Cổng học liệu trực tuyến dành cho sinh viên UTT: Học phần Quân sự, Kỹ năng mềm và Kiến trúc máy tính." />
 
-  <!-- Google Fonts: Be Vietnam Pro (tối ưu dấu tiếng Việt hiện đại, dễ đọc) -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Khởi tạo Dark Mode sớm tránh nháy sáng (FOUC) -->
   <script>
@@ -32,23 +32,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            }
-          },
-          boxShadow: {
-            soft: '0 8px 30px -6px rgba(15, 23, 42, 0.06)',
-            card: '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           }
         }
       }
@@ -57,13 +41,14 @@
 
   <style>
     body {
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    /* Hiệu ứng chuyển mượt cho Modal & View */
-    @keyframes fadeSlideUp {
+    @keyframes viewEnter {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(4px);
       }
       to {
         opacity: 1;
@@ -71,495 +56,523 @@
       }
     }
     .animate-view {
-      animation: fadeSlideUp 0.22s ease-out forwards;
-    }
-    @keyframes pulseSubtle {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-    .badge-hot {
-      animation: pulseSubtle 2.4s ease-in-out infinite;
+      animation: viewEnter 0.16s ease-out forwards;
     }
     mark.hl {
       background-color: #fef08a;
       color: #713f12;
-      padding: 0 3px;
-      border-radius: 4px;
-      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 500;
     }
     .dark mark.hl {
-      background-color: rgba(234, 179, 8, 0.35);
+      background-color: rgba(234, 179, 8, 0.3);
       color: #fef08a;
+    }
+    /* Thanh cuộn mảnh tối giản */
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .dark .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.7);
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-150 selection:bg-slate-900 selection:text-white dark:selection:bg-slate-200 dark:selection:text-slate-900">
 
   <!-- ==================== 1. HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Logo bên trái -->
-      <button type="button" onclick="navigateToHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20 group-hover:scale-105 transition-transform">
-          <!-- Icon khiên & ngôi sao học phần quân sự -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polygon points="12 7.5 13.3 10.2 16.2 10.6 14.1 12.6 14.6 15.5 12 14.1 9.4 15.5 9.9 12.6 7.8 10.6 10.7 10.2 12 7.5" fill="currentColor" stroke="none"/>
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Cụm 1 (Trái): Logo ngắn gọn -->
+      <button type="button" onclick="navigateToHome()"
+        class="shrink-0 flex items-center gap-2.5 text-left whitespace-nowrap group focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 flex items-center justify-center transition-transform group-hover:scale-[1.02]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
           </svg>
-        </div>
-        <div>
-          <span class="block text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Học phần Quân sự <span class="text-emerald-600 dark:text-emerald-400">UTT</span>
-          </span>
-          <span class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-            Cổng đề cương &amp; luyện thi trực tuyến
-          </span>
-        </div>
+        </span>
+        <span class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          Cổng Học Liệu UTT
+        </span>
       </button>
 
-      <!-- Menu chính (Desktop) -->
-      <nav aria-label="Menu chính" class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/70 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+      <!-- Cụm 2 (Giữa): Menu điều hướng Desktop (>= 1024px) -->
+      <nav aria-label="Menu chính" class="hidden lg:flex items-center gap-1">
         <button type="button" data-nav="home" onclick="navigateToHome()"
-          class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm">
+          class="nav-item whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100">
           Trang chủ
         </button>
         <button type="button" data-nav="outline" onclick="openOutlineView('all')"
-          class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          class="nav-item whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60">
           Đề cương
         </button>
         <button type="button" data-nav="softskills" onclick="openSoftSkillsView()"
-          class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          class="nav-item whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60">
           Kỹ năng mềm
         </button>
         <button type="button" data-nav="ktmt" onclick="openKtmtView()"
-          class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          class="nav-item whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60">
           Kiến trúc máy tính
         </button>
         <button type="button" data-nav="tools" onclick="openModal('tools-modal')"
-          class="nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+          class="nav-item whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60">
           Công cụ
         </button>
       </nav>
 
-      <!-- Khu vực bên phải: Dark/Light Mode + Đăng nhập + Mobile Hamburger -->
-      <div class="flex items-center gap-2">
-        <!-- Nút chuyển đổi Dark / Light Mode -->
+      <!-- Cụm 3 (Phải): Dark Mode + Đăng nhập + Mobile/Tablet Hamburger (< 1024px) -->
+      <div class="shrink-0 flex items-center gap-2">
         <button type="button" id="theme-toggle-btn" onclick="toggleTheme()"
           aria-label="Chuyển đổi chế độ Sáng / Tối"
           title="Đổi giao diện Sáng / Tối"
-          class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
-          <!-- Icon Mặt trời (hiện ở Dark mode) -->
-          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400/40">
+          <!-- Sun icon (Dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <!-- Icon Mặt trăng (hiện ở Light mode) -->
-          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          <!-- Moon icon (Light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
 
-        <!-- Nút Đăng nhập -->
         <button type="button" id="login-header-btn" onclick="openModal('login-modal')"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors shadow-sm">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-            <polyline points="10 17 15 12 10 7"/>
-            <line x1="15" y1="12" x2="3" y2="12"/>
+          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
           </svg>
           <span id="login-btn-label">Đăng nhập</span>
         </button>
 
-        <!-- Nút mở menu trên điện thoại -->
+        <!-- Nút Hamburger tự động hiện dưới 1024px (lg:hidden) -->
         <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()"
           aria-label="Mở menu điều hướng"
-          class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
+          class="lg:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Menu Mobile -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-1.5">
-      <button type="button" onclick="navigateToHome(); toggleMobileMenu(false);"
-        class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-        Trang chủ
-      </button>
-      <button type="button" onclick="openOutlineView('all'); toggleMobileMenu(false);"
-        class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-        Đề cương
-      </button>
-      <button type="button" onclick="openSoftSkillsView(); toggleMobileMenu(false);"
-        class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-        Học phần Kỹ năng mềm
-      </button>
-      <button type="button" onclick="openKtmtView(); toggleMobileMenu(false);"
-        class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-        Học phần Kiến trúc máy tính
-      </button>
-      <button type="button" onclick="openModal('tools-modal'); toggleMobileMenu(false);"
-        class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-        Công cụ tính điểm
-      </button>
-      <div class="pt-1 border-t border-slate-100 dark:border-slate-800 sm:hidden">
-        <button type="button" onclick="openModal('login-modal'); toggleMobileMenu(false);"
-          class="w-full py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-emerald-600 text-center">
-          Đăng nhập sinh viên
+    <!-- Menu Mobile / Tablet (< 1024px) -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-1">
+        <button type="button" onclick="navigateToHome(); toggleMobileMenu(false);"
+          class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+          Trang chủ
         </button>
+        <button type="button" onclick="openOutlineView('all'); toggleMobileMenu(false);"
+          class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+          Đề cương Quân sự
+        </button>
+        <button type="button" onclick="openSoftSkillsView(); toggleMobileMenu(false);"
+          class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+          Học phần Kỹ năng mềm
+        </button>
+        <button type="button" onclick="openKtmtView(); toggleMobileMenu(false);"
+          class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+          Học phần Kiến trúc máy tính
+        </button>
+        <button type="button" onclick="openModal('tools-modal'); toggleMobileMenu(false);"
+          class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+          Công cụ tính điểm
+        </button>
+        <div class="pt-2 mt-1 border-t border-slate-100 dark:border-slate-800 sm:hidden">
+          <button type="button" onclick="openModal('login-modal'); toggleMobileMenu(false);"
+            class="w-full h-9 rounded-lg text-sm font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
+            Đăng nhập sinh viên
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- ==================== 2. BREADCRUMB ==================== -->
-  <div class="border-b border-slate-200/60 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/40">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5">
-      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-        <button type="button" onclick="navigateToHome()" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors font-medium inline-flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+  <div class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+        <button type="button" onclick="navigateToHome()" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
           Trang chủ
         </button>
-        <span class="text-slate-300 dark:text-slate-600 select-none">&gt;</span>
-        <button type="button" onclick="openOutlineView('all')" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors font-medium">
+        <svg class="w-3.5 h-3.5 text-slate-300 dark:text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <button type="button" onclick="openOutlineView('all')" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
           Đề cương
         </button>
-        <span class="text-slate-300 dark:text-slate-600 select-none">&gt;</span>
-        <button type="button" id="breadcrumb-subject-btn" onclick="handleBreadcrumbSubjectClick()" class="text-slate-800 dark:text-slate-200 font-semibold hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+        <svg class="w-3.5 h-3.5 text-slate-300 dark:text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <button type="button" id="breadcrumb-subject-btn" onclick="handleBreadcrumbSubjectClick()" class="text-slate-900 dark:text-slate-200 font-medium hover:underline">
           Học phần quân sự
         </button>
-        <span id="breadcrumb-sub-sep" class="hidden text-slate-300 dark:text-slate-600 select-none">&gt;</span>
-        <span id="breadcrumb-sub-label" class="hidden text-emerald-600 dark:text-emerald-400 font-semibold"></span>
+        <svg id="breadcrumb-sub-sep" class="hidden w-3.5 h-3.5 text-slate-300 dark:text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span id="breadcrumb-sub-label" class="hidden text-slate-700 dark:text-slate-300 font-medium"></span>
       </nav>
     </div>
   </div>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
-    <!-- ==================== VIEW A: TRANG CHỦ CỔNG TÀI LIỆU ==================== -->
-    <div id="home-view" class="space-y-7 animate-view">
+    <!-- ==================== VIEW A: TRANG CHỦ CỔNG HỌC LIỆU ==================== -->
+    <div id="home-view" class="space-y-8 animate-view">
 
-      <!-- 3. Banner thông báo bản quyền màu vàng nhạt -->
+      <!-- 3. Banner thông báo bản quyền tối giản -->
       <section aria-label="Thông báo bản quyền"
-        class="rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200/90 dark:border-amber-800/60 p-4 sm:p-5 shadow-sm">
-        <div class="flex items-start gap-3.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-          </div>
-          <div class="space-y-1 text-sm leading-relaxed">
-            <h2 class="font-bold text-amber-900 dark:text-amber-200">
-              Lưu ý tôn trọng bản quyền giáo trình &amp; học liệu chính thống
-            </h2>
-            <p class="text-amber-800/90 dark:text-amber-200/85">
-              Website không đăng tải bản scan hay tệp PDF sao chép trái phép sách in. Khuyến khích sinh viên sử dụng
-              <strong class="font-semibold">Giáo trình Giáo dục Quốc phòng và An ninh</strong> hợp pháp tại thư viện trường và chỉ sử dụng cổng này để hệ thống hóa đề cương tóm tắt, luyện đề trắc nghiệm online phục vụ tự đánh giá kiến thức.
-            </p>
+        class="rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/60 px-4 py-3.5 sm:px-5 sm:py-4">
+        <div class="flex items-start gap-3">
+          <svg class="w-[18px] h-[18px] text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+          <div class="text-xs sm:text-sm leading-relaxed text-amber-950/90 dark:text-amber-200/90">
+            <span class="font-semibold text-amber-950 dark:text-amber-100">Lưu ý bản quyền học liệu:</span>
+            Hệ thống tôn trọng bản quyền xuất bản, chỉ cung cấp công cụ tự luyện đề trắc nghiệm trực tuyến và tài liệu học tập lưu hành hợp pháp dành cho sinh viên. Khuyến khích đối chiếu với giáo trình chính thống tại thư viện nhà trường.
           </div>
         </div>
       </section>
 
-      <!-- Tiêu đề khu vực chính -->
-      <section class="space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <!-- Khu vực chính: Tài liệu môn học -->
+      <section class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-1 border-b border-slate-200/80 dark:border-slate-800/80">
           <div>
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Giáo dục Quốc phòng &amp; An ninh
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+            <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Tài liệu môn học
             </h1>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Lựa chọn học phần để bắt đầu luyện thi trắc nghiệm, xem bài giảng video hoặc tra cứu giáo trình.
+            </p>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Chọn hình thức ôn luyện phù hợp cho Học phần 1 &amp; Học phần 2
-          </p>
         </div>
 
-        <!-- 4. Hai thẻ (Card) luyện tập nổi bật -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- HÀNG 1: KHỐI HỌC PHẦN QUÂN SỰ (2 CỘT CÂN ĐỐI) -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+            </svg>
+            <span>Giáo dục Quốc phòng và An ninh</span>
+          </div>
 
-          <!-- CARD 1: AZOTA -->
-          <article class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-6 sm:p-7 shadow-card hover:shadow-soft hover:border-blue-300/80 dark:hover:border-blue-700/70 transition-all flex flex-col justify-between">
-            <div class="space-y-4">
-              <!-- Nhãn nền tảng -->
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/70 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800/60">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 11l3 3L22 4"></path>
-                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-                  </svg>
-                  Azota
-                </span>
-                <span class="text-xs font-medium text-slate-400 dark:text-slate-500">
-                  Chấm điểm tức thì
-                </span>
-              </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
 
-              <!-- Tiêu đề Card 1 -->
-              <div class="space-y-2">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                  Luyện đề 2 học phần quân sự
-                </h3>
-                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Bộ đề trắc nghiệm tổng hợp mô phỏng giao diện Azota quen thuộc, hỗ trợ chọn riêng Học phần 1 hoặc Học phần 2 để rèn phản xạ làm bài nhanh trước kỳ thi.
-                </p>
-              </div>
-
-              <!-- Thông tin tóm tắt -->
-              <div class="flex flex-wrap gap-2 pt-1">
-                <span id="azota-total-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  📚 420 câu (HP1 &amp; HP2)
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  ⏱️ 15 phút / lượt
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  ✅ Tô xanh/đỏ đúng sai
-                </span>
-              </div>
-            </div>
-
-            <!-- Nút hành động Card 1: Làm bài + Báo lỗi -->
-            <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3">
-              <button type="button" onclick="openModal('azota-modal')"
-                class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white shadow-sm shadow-blue-600/20 transition-all">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                Làm bài
-              </button>
-
-              <button type="button" onclick="openModal('report-modal')"
-                class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
-                <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
-                  <line x1="4" y1="22" x2="4" y2="15"></line>
-                </svg>
-                Báo lỗi
-              </button>
-            </div>
-          </article>
-
-          <!-- CARD 2: THI ONLINE (NHÃN HOT) -->
-          <article class="relative rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-500/30 dark:border-emerald-500/30 p-6 sm:p-7 shadow-card hover:shadow-soft hover:border-emerald-500/60 transition-all flex flex-col justify-between">
-            <div class="space-y-4">
-              <!-- Top badges: Thi online + Nhãn Hot -->
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  Thi online
-                </span>
-
-                <span class="badge-hot inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-sm shadow-rose-500/25">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2c1.5 3.5 4 5.5 4 9a4 4 0 1 1-8 0c0-1.5.6-3 1.5-4.2-.2 1.4.7 2.2 1.5 2.2.8 0 1.5-.8 1-3.2C11.7 4.4 12 2 12 2zm0 19a7 7 0 0 0 7-7c0-3.7-2.4-6.8-5.5-8.6.4 1.6.1 3.1-.8 4.1-.5-1.1-1.3-1.9-2.4-2.3C8.1 9.1 5 11.7 5 14a7 7 0 0 0 7 7z"/>
-                  </svg>
-                  Hot
-                </span>
-              </div>
-
-              <!-- Tiêu đề Card 2 -->
-              <div class="space-y-1.5">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                  Thi online Học phần 1+2 quân sự - Không giới hạn số lần làm bài
-                </h3>
-                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Phòng thi bấm giờ tự động 15 phút ngay trên web, chấm điểm chi tiết đúng/sai sau khi nộp và tra cứu đề cương trực tuyến.
-                </p>
-              </div>
-
-              <!-- 2 Hàng lựa chọn: Học phần 1 & Học phần 2 -->
-              <div class="space-y-3 pt-1">
-                <!-- Hàng 1: Học phần 1 -->
-                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700/70 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">HP1</span>
-                      <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Học phần 1</h4>
-                    </div>
-                    <p id="card2-hp1-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                      Đường lối quốc phòng và an ninh • 210 câu
-                    </p>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <button type="button" onclick="startExam('hp1', 'Thi online')"
-                      class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-all">
-                      Thi ngay
-                    </button>
-                    <button type="button" onclick="openOutlineView('hp1')"
-                      class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 underline decoration-emerald-500/40 underline-offset-4 px-1.5 py-1.5">
-                      Xem đề cương online
-                    </button>
-                  </div>
+            <!-- Card 1 (Trái): Luyện đề nhanh Azota -->
+            <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 p-6 transition-colors flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                    <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 11l3 3L22 4"></path>
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    Azota
+                  </span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Luyện đề nhanh</span>
                 </div>
 
-                <!-- Hàng 2: Học phần 2 -->
-                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700/70 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-300">HP2</span>
-                      <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Học phần 2</h4>
+                <div class="space-y-2">
+                  <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+                    Luyện đề 2 học phần quân sự
+                  </h2>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Giao diện làm bài trắc nghiệm trực quan theo từng học phần, tự động chấm điểm ngay sau khi nộp và đối chiếu chi tiết từng đáp án đúng/sai.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-600 dark:text-slate-400">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                      <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+                    </svg>
+                    <span id="azota-total-badge" class="tabular-nums">420 câu hỏi (HP1 &amp; HP2)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>15 phút / lượt</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-5 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2.5">
+                <button type="button" onclick="openModal('azota-modal')"
+                  class="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                  </svg>
+                  Làm bài
+                </button>
+                <button type="button" onclick="openModal('report-modal')"
+                  class="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+                  <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                  </svg>
+                  Báo lỗi
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2 (Phải): Thi online & Đề cương HP1 / HP2 -->
+            <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 p-6 transition-colors flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Thi trực tuyến
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                    </svg>
+                    Hot
+                  </span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 leading-snug">
+                    Thi online Học phần 1+2 quân sự - Không giới hạn số lần làm bài
+                  </h2>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Phòng thi bấm giờ tự động 15 phút hoặc tra cứu toàn bộ ngân hàng câu hỏi kèm đáp án đúng.
+                  </p>
+                </div>
+
+                <!-- 2 Hàng lựa chọn: Học phần 1 & Học phần 2 -->
+                <div class="space-y-2.5 pt-1">
+                  <!-- Học phần 1 -->
+                  <div class="rounded-lg bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">HP1</span>
+                        <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Học phần 1</h3>
+                      </div>
+                      <p id="card2-hp1-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate tabular-nums">
+                        Đường lối quốc phòng và an ninh • 210 câu
+                      </p>
                     </div>
-                    <p id="card2-hp2-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                      Công tác quốc phòng và an ninh • 210 câu
-                    </p>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <button type="button" onclick="startExam('hp1', 'Thi online')"
+                        class="inline-flex items-center justify-center h-8 px-3.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+                        Thi ngay
+                      </button>
+                      <button type="button" onclick="openOutlineView('hp1')"
+                        class="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+                        Xem đề cương online
+                      </button>
+                    </div>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <button type="button" onclick="startExam('hp2', 'Thi online')"
-                      class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-all">
-                      Thi ngay
-                    </button>
-                    <button type="button" onclick="openOutlineView('hp2')"
-                      class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 underline decoration-emerald-500/40 underline-offset-4 px-1.5 py-1.5">
-                      Xem đề cương online
-                    </button>
+                  <!-- Học phần 2 -->
+                  <div class="rounded-lg bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">HP2</span>
+                        <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Học phần 2</h3>
+                      </div>
+                      <p id="card2-hp2-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate tabular-nums">
+                        Công tác quốc phòng và an ninh • 210 câu
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <button type="button" onclick="startExam('hp2', 'Thi online')"
+                        class="inline-flex items-center justify-center h-8 px-3.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+                        Thi ngay
+                      </button>
+                      <button type="button" onclick="openOutlineView('hp2')"
+                        class="inline-flex items-center justify-center h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+                        Xem đề cương online
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- CARD 3: HỌC PHẦN KỸ NĂNG MỀM (VIDEO CHUYÊN ĐỀ) -->
-          <article class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-500/25 dark:border-indigo-500/30 p-6 sm:p-7 shadow-card hover:shadow-soft hover:border-indigo-500/60 transition-all flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z"/>
+          </div>
+        </div>
+
+        <!-- HÀNG 2: KỸ NĂNG MỀM & KIẾN TRÚC MÁY TÍNH (LƯỚI 2 CỘT ĐỒNG ĐỀU TUYỆT ĐỐI) -->
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="7" x="3" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="14" rx="1"/>
+              <rect width="7" height="7" x="3" y="14" rx="1"/>
+            </svg>
+            <span>Học phần Đại cương &amp; Chuyên ngành</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+
+            <!-- Card 3 (Trái): Học phần Kỹ năng mềm -->
+            <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 p-6 transition-colors flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                    <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="14" x="3" y="5" rx="2"/>
+                      <polygon points="10 9 15 12 10 15 10 9"/>
+                    </svg>
+                    Bài giảng Video
+                  </span>
+                  <span id="knm-home-stats-badge" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    6 chuyên đề • 14 video
+                  </span>
+                </div>
+
+                <div class="space-y-2">
+                  <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+                    Học phần Kỹ năng mềm
+                  </h2>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Tổng hợp bài giảng video theo từng chuyên đề: Hiểu về chính mình, Học tập sáng tạo, Chinh phục mục tiêu, Lãnh đạo đội nhóm, Thực hành làm việc nhóm và Làm chủ thời gian.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-600 dark:text-slate-400">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                    </svg>
+                    <span>Lộ trình Buổi 1 đến Buổi 6</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="6 3 20 12 6 21 6 3"/>
+                    </svg>
+                    <span>Phát trực tiếp trên web</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-5 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" onclick="openSoftSkillsView()"
+                  class="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+                  <span>Vào học ngay</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
                   </svg>
-                  Bài giảng Video
-                </span>
-                <span id="knm-home-stats-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  🎬 6 chuyên đề • 14 video
-                </span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 4 (Phải): Học phần Kiến trúc máy tính -->
+            <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 p-6 transition-colors flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                    <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    Giáo trình PDF
+                  </span>
+                  <span id="ktmt-home-stats-badge" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                    1 tài liệu PDF • 195 trang
+                  </span>
+                </div>
+
+                <div class="space-y-2">
+                  <h2 class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+                    Học phần Kiến trúc máy tính
+                  </h2>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Tổng hợp giáo trình và tài liệu PDF môn Kiến trúc máy tính: Biểu diễn dữ liệu số, Đại số Boole &amp; mạch logic, CPU, Hệ thống nhớ Cache và Hệ thống vào ra.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-600 dark:text-slate-400">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                    <span>Đọc PDF trực tiếp</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Hỗ trợ tải về</span>
+                  </span>
+                </div>
               </div>
 
-              <div class="space-y-2">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                  Học phần Kỹ năng mềm
-                </h3>
-                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Tổng hợp bài giảng video theo từng chuyên đề: Hiểu về chính mình, Học tập sáng tạo, Chinh phục mục tiêu, Lãnh đạo đội nhóm, Thực hành làm việc nhóm và Làm chủ thời gian.
-                </p>
-              </div>
-
-              <div class="flex flex-wrap gap-2 pt-1">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300">Buổi 1 → Buổi 6</span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">▶️ Xem trực tiếp trên web</span>
-              </div>
-            </div>
-
-            <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <button type="button" onclick="openSoftSkillsView()"
-                class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white shadow-sm shadow-indigo-600/25 transition-all">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-                Vào học ngay
-              </button>
-              <button type="button" onclick="openSoftSkillsView()"
-                class="inline-flex items-center justify-center gap-1 text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 underline decoration-indigo-500/40 underline-offset-4 px-2 py-2">
-                Xem chuyên đề →
-              </button>
-            </div>
-          </article>
-
-          <!-- CARD 4: HỌC PHẦN KIẾN TRÚC MÁY TÍNH (GIÁO TRÌNH & TÀI LIỆU PDF) -->
-          <article class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-sky-500/25 dark:border-sky-500/30 p-6 sm:p-7 shadow-card hover:shadow-soft hover:border-sky-500/60 transition-all flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
+              <div class="pt-5 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                <button type="button" onclick="openKtmtView()"
+                  class="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+                  <span>Xem tài liệu</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
                   </svg>
-                  Giáo trình PDF
-                </span>
-                <span id="ktmt-home-stats-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  📄 1 tài liệu PDF • 195 trang
-                </span>
+                </button>
               </div>
+            </article>
 
-              <div class="space-y-2">
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                  Học phần Kiến trúc máy tính
-                </h3>
-                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Tổng hợp giáo trình và tài liệu PDF môn Kiến trúc máy tính (Khoa CNTT UTT): Biểu diễn dữ liệu số, Đại số Boole &amp; mạch logic, CPU, Hệ thống nhớ Cache và Hệ thống vào ra.
-                </p>
-              </div>
-
-              <div class="flex flex-wrap gap-2 pt-1">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300">📖 Đọc PDF trực tiếp</span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📱 Mở toàn màn hình</span>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">⬇️ Tải về máy</span>
-              </div>
-            </div>
-
-            <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <button type="button" onclick="openKtmtView()"
-                class="flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white shadow-sm shadow-sky-600/25 transition-all">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                </svg>
-                Xem tài liệu
-              </button>
-            </div>
-          </article>
-
+          </div>
         </div>
       </section>
     </div>
 
     <!-- ==================== VIEW B: PHÒNG THI TRẮC NGHIỆM (ẨN MẶC ĐỊNH) ==================== -->
     <section id="exam-view" class="hidden space-y-6 animate-view" aria-label="Phòng thi trắc nghiệm trực tuyến">
-      <!-- Thanh điều khiển trên cùng của Phòng thi -->
-      <div class="sticky top-[68px] z-30 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-4 shadow-soft flex flex-wrap items-center justify-between gap-3">
+      <!-- Thanh điều khiển cố định trên cùng của Phòng thi -->
+      <div class="sticky top-[68px] z-30 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <button type="button" onclick="navigateToHome()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
+            class="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"/>
             </svg>
             Quay lại trang chủ
           </button>
 
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span id="exam-mode-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">
+              <span id="exam-mode-badge" class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
                 Thi online
               </span>
-              <h2 id="exam-module-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+              <h2 id="exam-module-title" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 truncate">
                 Học phần 1
               </h2>
             </div>
-            <p id="exam-module-subtitle" class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">
+            <p id="exam-module-subtitle" class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate">
               Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam
             </p>
           </div>
         </div>
 
         <!-- Đồng hồ đếm ngược 15 phút & Nút nộp bài -->
-        <div class="flex items-center gap-3 ml-auto">
-          <div id="exam-timer-box" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-mono text-sm sm:text-base font-bold">
-            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="flex items-center gap-2.5 ml-auto">
+          <div id="exam-timer-box" class="inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-mono text-sm font-semibold tabular-nums">
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
@@ -567,20 +580,20 @@
           </div>
 
           <button type="button" id="exam-submit-top-btn" onclick="submitExam(false)"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-colors">
+            class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
             Nộp bài
           </button>
         </div>
       </div>
 
       <!-- Khung kết quả chấm điểm (hiện sau khi nộp bài) -->
-      <div id="exam-result-banner" class="hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-500/50 p-6 shadow-soft">
+      <div id="exam-result-banner" class="hidden rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div class="space-y-1.5">
-            <span id="exam-result-tag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+            <span id="exam-result-tag" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
               Đã hoàn thành bài thi
             </span>
-            <h3 id="exam-result-heading" class="text-2xl font-extrabold text-slate-900 dark:text-white">
+            <h3 id="exam-result-heading" class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
               Kết quả: 0/10 câu đúng (0.0 điểm)
             </h3>
             <p id="exam-result-message" class="text-sm text-slate-600 dark:text-slate-400">
@@ -588,57 +601,57 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" onclick="restartCurrentExam()"
-              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+              class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
               Làm lại đề này
             </button>
             <button type="button" onclick="openOutlineFromExam()"
-              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
               Xem đề cương
             </button>
             <button type="button" onclick="navigateToHome()"
-              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+              class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
               Về trang chủ
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Bố cục Phòng thi: Cột câu hỏi + Bảng điều hướng câu hỏi -->
+      <!-- Bố cục Phòng thi: Cột câu hỏi + Bảng điều hướng -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Danh sách câu hỏi trắc nghiệm -->
         <div id="exam-questions-list" class="lg:col-span-8 space-y-4"></div>
 
-        <!-- Bảng tiến độ câu hỏi (Sidebar) -->
-        <aside class="lg:col-span-4 lg:sticky lg:top-36 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-5 shadow-card space-y-4">
+        <aside class="lg:col-span-4 lg:sticky lg:top-36 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Bảng câu hỏi</h3>
-            <span id="exam-progress-text" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              Đã chọn 0/10
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Bảng câu hỏi</h3>
+            <span id="exam-progress-text" class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+              Đã chọn 0/210
             </span>
           </div>
 
-          <div id="exam-palette-grid" class="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+          <div id="exam-palette-grid" class="thin-scroll grid grid-cols-5 gap-1.5 max-h-64 overflow-y-auto pr-1"></div>
 
-          <!-- Chú thích màu sắc -->
           <div class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đã chọn / Đúng
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block"></span> Đã chọn / Đúng
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Trả lời sai
+              <span class="w-2.5 h-2.5 rounded-sm bg-rose-600 inline-block"></span> Trả lời sai
             </div>
           </div>
 
           <button type="button" id="exam-submit-side-btn" onclick="submitExam(false)"
-            class="w-full py-3 rounded-2xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition-colors">
+            class="w-full h-10 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
             Nộp bài &amp; Chấm điểm
           </button>
 
           <button type="button" onclick="navigateToHome()"
-            class="w-full py-2.5 rounded-2xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            ← Quay lại trang chủ
+            class="w-full h-9 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center justify-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+            Quay lại trang chủ
           </button>
         </aside>
       </div>
@@ -646,164 +659,154 @@
 
     <!-- ==================== VIEW C: CHẾ ĐỘ XEM ĐỀ CƯƠNG ONLINE (ẨN MẶC ĐỊNH) ==================== -->
     <section id="outline-view" class="hidden space-y-6 animate-view" aria-label="Xem đề cương trực tuyến">
-      <!-- Header Đề cương -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-5 sm:p-6 shadow-card space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <button type="button" onclick="navigateToHome()"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline mb-1">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
+              class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors mb-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"/>
               </svg>
               Quay lại trang chủ
             </button>
-            <h2 id="outline-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            <h2 id="outline-title" class="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Đề cương ôn tập Học phần Quân sự
             </h2>
-            <p id="outline-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Danh sách câu hỏi ôn tập kèm đáp án đúng và giải thích ngắn gọn.
+            <p id="outline-subtitle" class="text-sm text-slate-500 dark:text-slate-400">
+              Danh sách câu hỏi ôn tập kèm đáp án đúng.
             </p>
           </div>
 
-          <!-- Nút chuyển sang Thi ngay học phần đang xem -->
-          <div class="flex items-center gap-2 self-start sm:self-center">
+          <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
             <button type="button" id="outline-quick-exam-btn" onclick="startExamFromOutline()"
-              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+              class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
               Thi thử ngay
             </button>
           </div>
         </div>
 
-        <!-- Bộ lọc Học phần + Ô tìm kiếm từ khóa -->
-        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <!-- Tabs chọn Học phần -->
+        <!-- Bộ lọc Học phần + Bài + Ô tìm kiếm từ khóa -->
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-lg border border-slate-200/60 dark:border-slate-700/60">
               <button type="button" data-outline-tab="hp1" onclick="setOutlineFilter('hp1')"
-                class="outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                class="outline-tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors">
                 Học phần 1
               </button>
               <button type="button" data-outline-tab="hp2" onclick="setOutlineFilter('hp2')"
-                class="outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                class="outline-tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors">
                 Học phần 2
               </button>
               <button type="button" data-outline-tab="all" onclick="setOutlineFilter('all')"
-                class="outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                class="outline-tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors">
                 Tất cả (HP1 + HP2)
               </button>
             </div>
 
             <select id="outline-chapter-select" onchange="renderOutlineQuestions()"
               aria-label="Lọc theo bài học"
-              class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+              class="h-9 px-3 rounded-lg text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-400/30">
               <option value="all">Tất cả các bài</option>
             </select>
           </div>
 
-          <!-- Ô tìm kiếm từ khóa -->
           <div class="relative flex-1 max-w-md">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
             <input type="text" id="outline-search-input" oninput="renderOutlineQuestions()"
-              placeholder="Tìm từ khóa câu hỏi hoặc đáp án (VD: lãnh hải, biên phòng...)"
-              class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all" />
+              placeholder="Tìm từ khóa câu hỏi hoặc đáp án..."
+              class="w-full h-9 pl-9 pr-8 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400/30 focus:border-slate-400 dark:focus:border-slate-600 transition-colors" />
             <button type="button" id="outline-clear-search" onclick="clearOutlineSearch()"
               aria-label="Xóa từ khóa tìm kiếm"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center justify-center">
-              ✕
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
           </div>
         </div>
 
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span id="outline-count-label">Hiển thị toàn bộ câu hỏi</span>
-          <span>Đáp án đúng được tô nổi bật màu xanh lá</span>
+          <span id="outline-count-label" class="tabular-nums">Hiển thị toàn bộ câu hỏi</span>
+          <span>Đáp án đúng được đánh dấu màu xanh</span>
         </div>
       </div>
 
-      <!-- Danh sách câu hỏi đề cương kèm đáp án đúng -->
-      <div id="outline-questions-container" class="space-y-4"></div>
+      <div id="outline-questions-container" class="space-y-3.5"></div>
     </section>
 
     <!-- ==================== VIEW D: HỌC PHẦN KỸ NĂNG MỀM (ẨN MẶC ĐỊNH) ==================== -->
     <section id="softskills-view" class="hidden space-y-6 animate-view" aria-label="Học phần Kỹ năng mềm">
-      <!-- Header Kỹ năng mềm -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-5 sm:p-6 shadow-card">
+      <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <button type="button" onclick="navigateToHome()"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mb-1">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
+              class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors mb-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"/>
               </svg>
               Quay lại trang chủ
             </button>
             <div class="flex flex-wrap items-center gap-2.5">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              <h2 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                 Học phần Kỹ năng mềm
               </h2>
-              <span id="softskills-header-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              <span id="softskills-header-badge" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 tabular-nums">
                 6 chuyên đề • 14 bài giảng
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Chọn chuyên đề bên dưới và bấm <strong>Xem video</strong> để phát bài giảng trực tiếp ngay trên trang.
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Chọn chuyên đề bên dưới và bấm <strong class="font-medium text-slate-700 dark:text-slate-200">Xem video</strong> để mở trình phát trực tiếp ngay trên trang.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 self-start sm:self-center shrink-0">
             <button type="button" id="softskills-toggle-all-btn" onclick="toggleAllSoftSkillsTopics()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
               Mở rộng tất cả
             </button>
             <button type="button" onclick="navigateToHome()"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
-              ← Trang chủ
+              class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+              Trang chủ
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Khung trình phát Video YouTube nhúng (hiện khi bấm "Xem video") -->
-      <div id="softskills-player-card" class="hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-500/40 dark:border-indigo-500/40 p-4 sm:p-6 shadow-soft space-y-4">
+      <!-- Trình phát Video YouTube nhúng -->
+      <div id="softskills-player-card" class="hidden rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-start sm:items-center justify-between gap-3">
           <div class="space-y-0.5 min-w-0">
             <div class="flex items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/70 dark:text-indigo-300">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-pulse"></span>
-                Đang phát bài giảng
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Đang phát
               </span>
-              <span id="softskills-playing-session" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+              <span id="softskills-playing-session" class="text-xs text-slate-500 dark:text-slate-400 truncate"></span>
             </div>
-            <h3 id="softskills-playing-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">
+            <h3 id="softskills-playing-title" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 truncate">
               Tiêu đề bài giảng
             </h3>
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
             <a id="softskills-playing-yt-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 dark:bg-rose-950/50 dark:hover:bg-rose-950/80 dark:text-rose-300 dark:border-rose-800/60 transition-colors">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
+              class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+              <span>Mở trên YouTube</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
               </svg>
-              Mở trên YouTube
             </a>
             <button type="button" onclick="stopSoftSkillsVideo()"
               aria-label="Đóng trình phát video"
-              class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
-              ✕ Đóng video
+              class="inline-flex items-center gap-1 h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              <span>Đóng</span>
             </button>
           </div>
         </div>
 
-        <!-- Khung iframe 16:9 chuẩn https://www.youtube.com/embed/[ID_VIDEO] -->
-        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-inner">
+        <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800">
           <iframe id="softskills-iframe"
             class="w-full h-full"
             src=""
@@ -814,131 +817,125 @@
             allowfullscreen></iframe>
         </div>
 
-        <!-- Điều hướng bài trước / bài tiếp theo -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <button type="button" id="softskills-prev-btn" onclick="stepSoftSkillsVideo(-1)"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition-colors">
-            ← Bài trước
+            class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Bài trước</span>
           </button>
           <p id="softskills-file-tip" class="hidden text-[11px] text-slate-500 dark:text-slate-400 text-center">
-            Lưu ý: Nếu mở trực tiếp qua <code>file://</code> bị YouTube hạn chế nhúng, hãy mở qua localhost / Live Server hoặc bấm <strong>Mở trên YouTube</strong>.
+            Nếu mở trực tiếp qua <code>file://</code> bị hạn chế nhúng YouTube, hãy mở qua localhost / Live Server hoặc bấm <strong>Mở trên YouTube</strong>.
           </p>
           <button type="button" id="softskills-next-btn" onclick="stepSoftSkillsVideo(1)"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition-colors">
-            Bài tiếp theo →
+            class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition-colors">
+            <span>Bài tiếp theo</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
       </div>
 
       <!-- Danh sách 6 chuyên đề Accordion -->
-      <div id="softskills-accordion-list" class="space-y-3.5"></div>
+      <div id="softskills-accordion-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== VIEW E: HỌC PHẦN KIẾN TRÚC MÁY TÍNH (TÀI LIỆU PDF) ==================== -->
+    <!-- ==================== VIEW E: HỌC PHẦN KIẾN TRÚC MÁY TÍNH (ẨN MẶC ĐỊNH) ==================== -->
     <section id="ktmt-view" class="hidden space-y-6 animate-view" aria-label="Học phần Kiến trúc máy tính">
-      <!-- Header & Thanh tìm kiếm nhanh theo tên tài liệu -->
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-5 sm:p-6 shadow-card space-y-5">
+      <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <button type="button" onclick="navigateToHome()"
-              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline mb-1">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
+              class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors mb-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"/>
               </svg>
               Quay lại trang chủ
             </button>
             <div class="flex flex-wrap items-center gap-2.5">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              <h2 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                 Học phần Kiến trúc máy tính
               </h2>
-              <span id="ktmt-header-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300">
+              <span id="ktmt-header-badge" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 tabular-nums">
                 1 tài liệu PDF
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Tổng hợp giáo trình và tài liệu PDF trong thư mục <code>docs/</code>. Bấm <strong>Đọc trực tiếp</strong> để mở khung đọc ngay trên trang.
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Tổng hợp giáo trình và tài liệu PDF trong thư mục <code>docs/</code>. Bấm <strong class="font-medium text-slate-700 dark:text-slate-200">Đọc trực tiếp</strong> để mở khung đọc ngay trên trang.
             </p>
           </div>
 
           <button type="button" onclick="navigateToHome()"
-            class="self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors shrink-0">
-            ← Quay lại trang chủ
+            class="self-start sm:self-center inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors shrink-0">
+            Quay lại trang chủ
           </button>
         </div>
 
-        <!-- Thanh tìm kiếm nhanh theo tên tài liệu -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
           <div class="relative flex-1 max-w-md">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
             <input type="text" id="ktmt-search-input" oninput="renderKtmtDocs()"
               placeholder="Tìm nhanh theo tên tài liệu hoặc tên file PDF..."
-              class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition-all" />
+              class="w-full h-9 pl-9 pr-8 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400/30 focus:border-slate-400 dark:focus:border-slate-600 transition-colors" />
             <button type="button" id="ktmt-clear-search" onclick="clearKtmtSearch()"
               aria-label="Xóa từ khóa tìm kiếm"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center justify-center">
-              ✕
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
           </div>
-          <span id="ktmt-count-label" class="text-xs text-slate-500 dark:text-slate-400">Hiển thị 1 tài liệu PDF</span>
+          <span id="ktmt-count-label" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">Hiển thị 1 tài liệu PDF</span>
         </div>
       </div>
 
       <!-- Danh sách tài liệu PDF -->
-      <div id="ktmt-docs-list" class="space-y-4"></div>
+      <div id="ktmt-docs-list" class="space-y-3.5"></div>
 
-      <!-- Khung trình đọc PDF lớn trực tiếp trên trang (hiện khi bấm "Đọc trực tiếp") -->
-      <div id="ktmt-reader-card" class="hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-sky-500/45 dark:border-sky-500/45 p-4 sm:p-6 shadow-soft space-y-4">
+      <!-- Khung trình đọc PDF trực tiếp -->
+      <div id="ktmt-reader-card" class="hidden rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-4 sm:p-6 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="space-y-0.5 min-w-0">
             <div class="flex items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-300">
-                📖 Trình đọc PDF trực tiếp
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                Trình đọc PDF
               </span>
-              <span id="ktmt-reader-meta" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+              <span id="ktmt-reader-meta" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums"></span>
             </div>
-            <h3 id="ktmt-reader-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">
+            <h3 id="ktmt-reader-title" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 truncate">
               Tài liệu PDF
             </h3>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <a id="ktmt-reader-fullscreen-link" href="docs/ktmt.pdf" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm shadow-sky-600/20 transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <polyline points="9 21 3 21 3 15"></polyline>
-                <line x1="21" y1="3" x2="14" y2="10"></line>
-                <line x1="3" y1="21" x2="10" y2="14"></line>
+              class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+              <span>Mở toàn màn hình</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
               </svg>
-              Mở toàn màn hình
             </a>
 
             <a id="ktmt-reader-download-link" href="docs/ktmt.pdf" download="ktmt.pdf"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              Tải về PDF
+              <span>Tải về PDF</span>
             </a>
 
             <button type="button" onclick="closeKtmtPdfReader()"
-              class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
-              ✕ Đóng
+              class="inline-flex items-center gap-1 h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              <span>Đóng</span>
             </button>
           </div>
         </div>
 
-        <!-- Thanh mục lục chuyển nhanh chương (nếu tài liệu có bookmarks) -->
         <div id="ktmt-bookmarks-bar" class="hidden flex-wrap items-center gap-1.5 pt-1"></div>
 
-        <!-- Khung iframe trình đọc PDF lớn -->
-        <div class="w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
+        <div class="w-full rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
           <iframe id="ktmt-pdf-iframe"
             src=""
             title="Trình đọc tài liệu PDF Kiến trúc máy tính"
@@ -950,89 +947,88 @@
   </main>
 
   <!-- ==================== 5. FOOTER & NÚT ỦNG HỘ WEB ==================== -->
-  <footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left space-y-1">
-        <p class="text-sm font-bold text-slate-800 dark:text-slate-200">
-          Học phần Quân sự UTT • Cổng ôn tập sinh viên
+  <footer class="mt-14 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left space-y-0.5">
+        <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          Cổng Học Liệu UTT
         </p>
         <p class="text-xs text-slate-500 dark:text-slate-400">
-          Xây dựng phi lợi nhuận phục vụ sinh viên ôn luyện lý thuyết GDQP-AN hợp pháp &amp; hiệu quả.
+          Nền tảng phi lợi nhuận hỗ trợ sinh viên ôn luyện trắc nghiệm, bài giảng video và giáo trình trực tuyến.
         </p>
       </div>
 
-      <!-- Nút "Ủng hộ web" ở chân trang -->
-      <div class="flex items-center gap-3">
-        <button type="button" onclick="openModal('donate-modal')"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-sm shadow-emerald-600/20 active:scale-[0.99] transition-all">
-          <svg class="w-4 h-4 text-rose-200" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          Ủng hộ web
-        </button>
-      </div>
+      <button type="button" onclick="openModal('donate-modal')"
+        class="inline-flex items-center gap-2 h-9 px-4 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 transition-colors">
+        <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <span>Ủng hộ duy trì web</span>
+      </button>
     </div>
   </footer>
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- MODAL 1: Chọn Học phần 1 hoặc Học phần 2 (Khi bấm nút "Làm bài" ở Card 1 Azota) -->
+  <!-- MODAL 1: Chọn Học phần 1 hoặc Học phần 2 (Azota) -->
   <div id="azota-modal" role="dialog" aria-modal="true" aria-labelledby="azota-modal-title"
-    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-5 animate-view">
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-5 animate-view">
       <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+        <div class="space-y-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
             Luyện đề Azota
           </span>
-          <h3 id="azota-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">
-            Chọn học phần muốn làm bài
+          <h3 id="azota-modal-title" class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            Chọn học phần làm bài
           </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Hệ thống sẽ mở đề trắc nghiệm 15 phút tương ứng với học phần bạn chọn.
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Hệ thống mở phòng luyện đề bấm giờ 15 phút tương ứng với học phần bạn chọn.
           </p>
         </div>
         <button type="button" onclick="closeModal('azota-modal')" aria-label="Đóng hộp thoại"
-          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
-          ✕
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="space-y-3">
-        <!-- Lựa chọn Học phần 1 -->
+      <div class="space-y-2.5">
         <button type="button" onclick="closeModal('azota-modal'); startExam('hp1', 'Azota');"
-          class="w-full text-left rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 bg-slate-50/80 hover:bg-blue-50/50 dark:bg-slate-800/70 dark:hover:bg-blue-950/30 p-4 transition-all group flex items-center justify-between gap-3">
+          class="w-full text-left rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 bg-slate-50/60 hover:bg-slate-50 dark:bg-slate-800/40 dark:hover:bg-slate-800 p-4 transition-colors group flex items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/70 dark:text-blue-300">HP1</span>
-              <span class="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">Học phần 1</span>
+              <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">HP1</span>
+              <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Học phần 1</span>
             </div>
-            <p id="azota-hp1-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p id="azota-hp1-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
               Đường lối quốc phòng và an ninh của Đảng • 210 câu / 15 phút
             </p>
           </div>
-          <span class="text-blue-600 dark:text-blue-400 font-bold text-sm shrink-0">Bắt đầu →</span>
+          <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
         </button>
 
-        <!-- Lựa chọn Học phần 2 -->
         <button type="button" onclick="closeModal('azota-modal'); startExam('hp2', 'Azota');"
-          class="w-full text-left rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 bg-slate-50/80 hover:bg-blue-50/50 dark:bg-slate-800/70 dark:hover:bg-blue-950/30 p-4 transition-all group flex items-center justify-between gap-3">
+          class="w-full text-left rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 bg-slate-50/60 hover:bg-slate-50 dark:bg-slate-800/40 dark:hover:bg-slate-800 p-4 transition-colors group flex items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/70 dark:text-teal-300">HP2</span>
-              <span class="font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">Học phần 2</span>
+              <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">HP2</span>
+              <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Học phần 2</span>
             </div>
-            <p id="azota-hp2-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p id="azota-hp2-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
               Công tác quốc phòng và an ninh • 210 câu / 15 phút
             </p>
           </div>
-          <span class="text-blue-600 dark:text-blue-400 font-bold text-sm shrink-0">Bắt đầu →</span>
+          <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
         </button>
       </div>
 
       <div class="flex justify-end">
         <button type="button" onclick="closeModal('azota-modal')"
-          class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          class="h-8 px-3.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
           Đóng
         </button>
       </div>
@@ -1041,192 +1037,195 @@
 
   <!-- MODAL 2: Ủng hộ duy trì web (Hiển thị mã QR từ assets/qr-bank.png) -->
   <div id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title"
-    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl text-center space-y-4 animate-view my-auto">
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xl text-center space-y-4 animate-view my-auto">
       <div class="flex items-center justify-between">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
-          💚 Ủng hộ duy trì web
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <svg class="w-3.5 h-3.5 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          Ủng hộ duy trì web
         </span>
         <button type="button" onclick="closeModal('donate-modal')" aria-label="Đóng hộp thoại"
-          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
-          ✕
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="space-y-1">
-        <h3 id="donate-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">
-          Cảm ơn bạn đã đồng hành!
+        <h3 id="donate-modal-title" class="text-base sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          Cảm ơn bạn đã đồng hành
         </h3>
         <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
           Mọi đóng góp nhỏ đều giúp duy trì tên miền, máy chủ ổn định và cập nhật học liệu miễn phí cho sinh viên.
         </p>
       </div>
 
-      <!-- Khung ảnh mã QR sắc nét từ assets/qr-bank.png (nền trắng chuẩn tương phản giúp dễ quét ở cả Dark Mode) -->
-      <div class="mx-auto w-full max-w-[270px] sm:max-w-[295px] rounded-2xl bg-white p-3 border border-slate-200/90 dark:border-slate-700 shadow-sm flex items-center justify-center">
+      <div class="mx-auto w-full max-w-[270px] sm:max-w-[290px] rounded-xl bg-white p-3 border border-slate-200 dark:border-slate-700 flex items-center justify-center">
         <img src="assets/qr-bank.png"
           onerror="this.onerror=null;this.src='assets/qr-bank.jpg';"
           alt="Mã QR ngân hàng ủng hộ duy trì web"
-          class="w-full h-auto max-h-[54vh] object-contain rounded-xl select-none" />
+          class="w-full h-auto max-h-[54vh] object-contain rounded-lg select-none" />
       </div>
 
-      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 p-3 text-xs space-y-1.5">
-        <p class="font-bold text-slate-800 dark:text-slate-200">TECHCOMBANK • BUI TONG MINH DAT</p>
+      <div class="rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 p-3 text-xs space-y-1.5">
+        <p class="font-semibold text-slate-800 dark:text-slate-200">TECHCOMBANK • BUI TONG MINH DAT</p>
         <div class="flex items-center justify-center gap-2">
-          <span class="text-slate-500 dark:text-slate-400">STK: <strong class="font-mono text-slate-800 dark:text-slate-100">2905 2074 20</strong></span>
+          <span class="text-slate-500 dark:text-slate-400">STK: <strong class="font-mono text-slate-900 dark:text-slate-100">2905 2074 20</strong></span>
           <button type="button" onclick="copyBankAccount()"
-            class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-900/70 dark:hover:bg-emerald-800 dark:text-emerald-300 transition-colors">
+            class="px-2 py-0.5 rounded text-[11px] font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
             Sao chép
           </button>
         </div>
       </div>
 
       <button type="button" onclick="closeModal('donate-modal')"
-        class="w-full py-2.5 rounded-2xl text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors">
-        Chúc bạn học tốt &amp; đạt điểm A+!
+        class="w-full h-9 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+        Đóng
       </button>
     </div>
   </div>
 
   <!-- MODAL 3: Báo lỗi câu hỏi / tài liệu -->
   <div id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title"
-    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4 animate-view">
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-4 animate-view">
       <div class="flex items-center justify-between">
-        <h3 id="report-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">
+        <h3 id="report-modal-title" class="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           Báo lỗi đề thi / đáp án
         </h3>
         <button type="button" onclick="closeModal('report-modal')" aria-label="Đóng hộp thoại"
-          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
-          ✕
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <form id="report-form" onsubmit="handleReportSubmit(event)" class="space-y-3.5">
         <div>
-          <label for="report-module" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Học phần gặp lỗi</label>
-          <select id="report-module" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+          <label for="report-module" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Học phần gặp lỗi</label>
+          <select id="report-module" class="w-full h-9 px-3 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400/30">
             <option value="Học phần 1">Học phần 1 — Đường lối QP &amp; AN</option>
             <option value="Học phần 2">Học phần 2 — Công tác QP &amp; AN</option>
+            <option value="Kỹ năng mềm">Học phần Kỹ năng mềm</option>
+            <option value="Kiến trúc máy tính">Học phần Kiến trúc máy tính</option>
           </select>
         </div>
 
         <div>
-          <label for="report-detail" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mô tả chi tiết câu hỏi hoặc lỗi hiển thị</label>
-          <textarea id="report-detail" rows="3" required placeholder="Ví dụ: Câu số 4 Học phần 1 cần bổ sung giải thích rõ hơn..."
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"></textarea>
+          <label for="report-detail" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Mô tả chi tiết</label>
+          <textarea id="report-detail" rows="3" required placeholder="Nhập mã câu hỏi hoặc nội dung cần chỉnh sửa..."
+            class="w-full p-3 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400/30"></textarea>
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" onclick="closeModal('report-modal')"
-            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+            class="h-9 px-3.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
             Hủy
           </button>
           <button type="submit"
-            class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
-            Gửi báo lỗi
+            class="h-9 px-4 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+            Gửi phản hồi
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 4: Công cụ tính điểm Học phần Quân sự (Menu "Công cụ") -->
+  <!-- MODAL 4: Công cụ tính điểm học phần -->
   <div id="tools-modal" role="dialog" aria-modal="true" aria-labelledby="tools-modal-title"
-    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4 animate-view">
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-4 animate-view">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Tiện ích sinh viên UTT</span>
-          <h3 id="tools-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">
-            Tính điểm tổng kết Học phần Quân sự
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Tiện ích học tập</span>
+          <h3 id="tools-modal-title" class="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            Tính điểm tổng kết học phần
           </h3>
         </div>
         <button type="button" onclick="closeModal('tools-modal')" aria-label="Đóng hộp thoại"
-          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
-          ✕
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="grid grid-cols-3 gap-3">
         <div>
-          <label for="score-cc" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Chuyên cần (10%)</label>
+          <label for="score-cc" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Chuyên cần (10%)</label>
           <input id="score-cc" type="number" min="0" max="10" step="0.1" value="9.0" oninput="calculateCourseGrade()"
-            class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+            class="w-full h-9 px-3 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-medium tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-400/30" />
         </div>
         <div>
-          <label for="score-gk" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Giữa kỳ (20%)</label>
+          <label for="score-gk" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Giữa kỳ (20%)</label>
           <input id="score-gk" type="number" min="0" max="10" step="0.1" value="8.0" oninput="calculateCourseGrade()"
-            class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+            class="w-full h-9 px-3 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-medium tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-400/30" />
         </div>
         <div>
-          <label for="score-ck" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Cuối kỳ (70%)</label>
+          <label for="score-ck" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Cuối kỳ (70%)</label>
           <input id="score-ck" type="number" min="0" max="10" step="0.1" value="8.5" oninput="calculateCourseGrade()"
-            class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold" />
+            class="w-full h-9 px-3 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-medium tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-400/30" />
         </div>
       </div>
 
-      <div id="grade-calc-output" class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 p-4 text-center space-y-1">
-        <p class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">Điểm tổng kết dự kiến</p>
-        <p class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">8.5 — Điểm chữ A</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Đạt điều kiện cấp chứng chỉ GDQP-AN (từ 5.0 trở lên)</p>
+      <div id="grade-calc-output" class="rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800 p-4 text-center space-y-1">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Điểm tổng kết dự kiến</p>
+        <p class="text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">8.5 — Điểm chữ A</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Đủ điều kiện hoàn thành học phần (từ 5.0 trở lên)</p>
       </div>
     </div>
   </div>
 
   <!-- MODAL 5: Đăng nhập sinh viên -->
   <div id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title"
-    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4 animate-view">
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-4 animate-view">
       <div class="flex items-center justify-between">
-        <h3 id="login-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">
+        <h3 id="login-modal-title" class="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           Đăng nhập sinh viên UTT
         </h3>
         <button type="button" onclick="closeModal('login-modal')" aria-label="Đóng hộp thoại"
-          class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center justify-center">
-          ✕
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <form onsubmit="handleDemoLogin(event)" class="space-y-3">
+      <form onsubmit="handleDemoLogin(event)" class="space-y-3.5">
         <div>
-          <label for="student-id-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mã số sinh viên / Email</label>
+          <label for="student-id-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Mã số sinh viên / Email</label>
           <input id="student-id-input" type="text" required placeholder="VD: 73DCTT22105"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+            class="w-full h-9 px-3 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400/30" />
         </div>
         <div>
-          <label for="student-pw-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mật khẩu</label>
+          <label for="student-pw-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Mật khẩu</label>
           <input id="student-pw-input" type="password" required placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+            class="w-full h-9 px-3 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400/30" />
         </div>
         <button type="submit"
-          class="w-full py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+          class="w-full h-9 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
           Đăng nhập
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Toast thông báo nhẹ nhàng góc dưới -->
-  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-xs rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-xl"></div>
+  <!-- Toast thông báo góc dưới -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-xs rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border border-slate-800 dark:border-slate-200 px-4 py-2.5 text-xs sm:text-sm font-medium shadow-lg"></div>
 
   <!-- ==================== SCRIPTS: LIÊN KẾT DỮ LIỆU & LOGIC ==================== -->
   <script src="js/data.js"></script>
   <script>
-    // Trạng thái ứng dụng
     const state = {
-      currentView: 'home', // 'home' | 'exam' | 'outline' | 'softskills'
+      currentView: 'home', // 'home' | 'exam' | 'outline' | 'softskills' | 'ktmt'
       outlineFilter: 'hp1', // 'hp1' | 'hp2' | 'all'
       exam: {
         moduleId: 'hp1',
         sourceLabel: 'Thi online',
         questions: [],
-        answers: {},       // { [questionIndex]: selectedOptionIndex }
+        answers: {},
         submitted: false,
         remainingSeconds: 15 * 60,
         timerId: null
       },
       softSkills: {
-        expandedIds: { knm_cd1: true }, // Mở sẵn Chuyên đề 1 khi vào trang
+        expandedIds: { knm_cd1: true },
         activeTopicIdx: null,
         activeVideoIdx: null
       },
@@ -1236,6 +1235,9 @@
     };
 
     const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+    const SVG_CHECK = '<svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const SVG_X = '<svg class="w-3.5 h-3.5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
     // ==================== DARK / LIGHT MODE ====================
     function toggleTheme() {
@@ -1269,7 +1271,6 @@
       el.classList.add('hidden');
     }
 
-    // Đóng modal khi click ra nền mờ hoặc bấm phím Escape
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) backdrop.classList.add('hidden');
@@ -1303,9 +1304,9 @@
       document.querySelectorAll('.nav-item').forEach((btn) => {
         const isTarget = btn.getAttribute('data-nav') === activeTab;
         if (isTarget) {
-          btn.className = 'nav-item px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm';
+          btn.className = 'nav-item whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100';
         } else {
-          btn.className = 'nav-item px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+          btn.className = 'nav-item whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60';
         }
       });
     }
@@ -1375,7 +1376,7 @@
     function startExam(moduleId, sourceLabel) {
       const mod = getModuleData(moduleId);
       if (!mod) {
-        showToast('Không tìm thấy dữ liệu câu hỏi trong js/data.js!');
+        showToast('Không tìm thấy dữ liệu câu hỏi trong js/data.js');
         return;
       }
 
@@ -1388,7 +1389,6 @@
       state.exam.submitted = false;
       state.exam.remainingSeconds = (mod.durationMinutes || 15) * 60;
 
-      // Cập nhật tiêu đề phòng thi
       document.getElementById('exam-mode-badge').textContent = state.exam.sourceLabel;
       document.getElementById('exam-module-title').textContent = mod.name;
       document.getElementById('exam-module-subtitle').textContent = mod.fullTitle;
@@ -1431,12 +1431,13 @@
       const timerBox = document.getElementById('exam-timer-box');
       timerText.textContent = mm + ':' + ss;
 
+      const baseCls = 'inline-flex items-center gap-2 h-9 px-3 rounded-lg font-mono text-sm font-semibold tabular-nums border ';
       if (secs <= 60 && !state.exam.submitted) {
-        timerBox.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-mono text-sm sm:text-base font-bold';
+        timerBox.className = baseCls + 'bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300';
       } else if (secs <= 180 && !state.exam.submitted) {
-        timerBox.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-mono text-sm sm:text-base font-bold';
+        timerBox.className = baseCls + 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300';
       } else {
-        timerBox.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-mono text-sm sm:text-base font-bold';
+        timerBox.className = baseCls + 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100';
       }
     }
 
@@ -1472,47 +1473,45 @@
         const isCorrect = hasChoice && userChoice === q.correctIndex;
 
         let statusBadge = '';
-        let cardBorder = 'border-slate-200/85 dark:border-slate-800';
+        let cardBorder = 'border-slate-200 dark:border-slate-800';
 
         if (submitted) {
           if (isCorrect) {
-            cardBorder = 'border-emerald-400/80 dark:border-emerald-600/70';
-            statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">✓ Chính xác</span>';
+            cardBorder = 'border-emerald-400 dark:border-emerald-700';
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">${SVG_CHECK} Chính xác</span>`;
           } else if (hasChoice) {
-            cardBorder = 'border-rose-400/80 dark:border-rose-600/70';
-            statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-300">✕ Chọn sai</span>';
+            cardBorder = 'border-rose-400 dark:border-rose-700';
+            statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800">${SVG_X} Chọn sai</span>`;
           } else {
-            cardBorder = 'border-amber-300/80 dark:border-amber-700/70';
-            statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-300">Chưa chọn đáp án</span>';
+            cardBorder = 'border-amber-300 dark:border-amber-800';
+            statusBadge = '<span class="px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800">Chưa trả lời</span>';
           }
         } else if (hasChoice) {
-          statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Đã chọn ' + OPTION_LETTERS[userChoice] + '</span>';
+          statusBadge = '<span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Đã chọn ' + OPTION_LETTERS[userChoice] + '</span>';
         }
 
         const optionsHtml = q.options.map((optText, optIdx) => {
           const isSelected = userChoice === optIdx;
           const isRightAnswer = q.correctIndex === optIdx;
 
-          let btnStyle = 'border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 hover:border-emerald-400 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-200';
-          let letterStyle = 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-600';
+          let btnStyle = 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-200';
+          let letterStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
           let rightNote = '';
 
           if (!submitted && isSelected) {
-            btnStyle = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/45 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500/40';
-            letterStyle = 'bg-emerald-600 text-white border-emerald-600';
+            btnStyle = 'border-slate-900 dark:border-slate-200 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 font-medium';
+            letterStyle = 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100';
           } else if (submitted) {
             if (isRightAnswer) {
-              // Tô màu xanh đáp án đúng
-              btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/55 text-emerald-950 dark:text-emerald-100 font-semibold';
+              btnStyle = 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/45 text-emerald-950 dark:text-emerald-100 font-medium';
               letterStyle = 'bg-emerald-600 text-white border-emerald-600';
-              rightNote = '<span class="ml-auto text-xs font-bold text-emerald-700 dark:text-emerald-300 shrink-0">Đáp án đúng</span>';
+              rightNote = '<span class="ml-auto text-xs font-medium text-emerald-700 dark:text-emerald-300 shrink-0">Đáp án đúng</span>';
             } else if (isSelected && !isRightAnswer) {
-              // Tô màu đỏ đáp án chọn sai
-              btnStyle = 'border-rose-500 bg-rose-50 dark:bg-rose-950/55 text-rose-950 dark:text-rose-100';
+              btnStyle = 'border-rose-500 bg-rose-50/90 dark:bg-rose-950/45 text-rose-950 dark:text-rose-100';
               letterStyle = 'bg-rose-600 text-white border-rose-600';
-              rightNote = '<span class="ml-auto text-xs font-bold text-rose-700 dark:text-rose-300 shrink-0">Bạn chọn</span>';
+              rightNote = '<span class="ml-auto text-xs font-medium text-rose-700 dark:text-rose-300 shrink-0">Bạn chọn</span>';
             } else {
-              btnStyle = 'border-slate-200/70 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30 text-slate-500 dark:text-slate-400 opacity-75';
+              btnStyle = 'border-slate-200/70 dark:border-slate-800/80 bg-slate-50/40 dark:bg-slate-900/50 text-slate-500 dark:text-slate-500 opacity-75';
             }
           }
 
@@ -1520,8 +1519,8 @@
             <button type="button"
               ${submitted ? 'disabled' : ''}
               onclick="selectExamOption(${qIdx}, ${optIdx})"
-              class="w-full text-left p-3.5 rounded-2xl border ${btnStyle} transition-all flex items-start sm:items-center gap-3">
-              <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${letterStyle}">
+              class="w-full text-left p-3 rounded-lg border ${btnStyle} transition-colors flex items-start sm:items-center gap-3">
+              <span class="w-6 h-6 rounded text-xs font-semibold flex items-center justify-center shrink-0 ${letterStyle}">
                 ${OPTION_LETTERS[optIdx]}
               </span>
               <span class="text-sm leading-relaxed flex-1">${escapeHtml(optText)}</span>
@@ -1531,28 +1530,28 @@
         }).join('');
 
         const explanationHtml = submitted && q.explanation ? `
-          <div class="mt-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 p-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            <strong class="text-slate-800 dark:text-slate-100">Giải thích:</strong> ${escapeHtml(q.explanation)}
+          <div class="mt-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 p-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong class="font-medium text-slate-900 dark:text-slate-100">Giải thích:</strong> ${escapeHtml(q.explanation)}
           </div>
         ` : '';
 
         return `
-          <article id="exam-q-card-${qIdx}" class="rounded-3xl bg-white dark:bg-slate-900 border ${cardBorder} p-5 sm:p-6 shadow-card transition-all">
+          <article id="exam-q-card-${qIdx}" class="rounded-xl bg-white dark:bg-slate-900 border ${cardBorder} p-5 sm:p-6 transition-colors">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 tabular-nums shrink-0">
                   Câu ${qIdx + 1}
                 </span>
-                ${q.topic ? `<span class="text-xs text-slate-400 dark:text-slate-500">${escapeHtml(q.topic)}</span>` : ''}
+                ${q.topic ? `<span class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(q.topic)}</span>` : ''}
               </div>
               ${statusBadge}
             </div>
 
-            <h4 class="text-base font-bold text-slate-900 dark:text-white leading-relaxed mb-4 whitespace-pre-line">
+            <h4 class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed mb-4 whitespace-pre-line">
               ${escapeHtml(q.question)}
             </h4>
 
-            <div class="space-y-2.5">
+            <div class="space-y-2">
               ${optionsHtml}
             </div>
 
@@ -1576,18 +1575,18 @@
         let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
 
         if (!submitted && hasChoice) {
-          cls = 'bg-emerald-600 text-white font-bold shadow-sm';
+          cls = 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 font-semibold';
         } else if (submitted) {
           if (hasChoice && choice === q.correctIndex) {
-            cls = 'bg-emerald-600 text-white font-bold';
+            cls = 'bg-emerald-600 text-white font-semibold';
           } else {
-            cls = 'bg-rose-500 text-white font-bold';
+            cls = 'bg-rose-600 text-white font-semibold';
           }
         }
 
         return `
           <button type="button" onclick="scrollToQuestion(${idx})"
-            class="h-9 rounded-xl text-xs font-semibold transition-colors ${cls}">
+            class="h-8 rounded-md text-xs font-medium tabular-nums transition-colors ${cls}">
             ${idx + 1}
           </button>
         `;
@@ -1617,16 +1616,16 @@
       const msg = document.getElementById('exam-result-message');
 
       tag.textContent = isAutoTimeout
-        ? '⏰ Hết thời gian 15 phút — Tự động nộp bài'
-        : '✅ Đã nộp bài và chấm điểm thành công';
+        ? 'Hết thời gian 15 phút — Tự động nộp bài'
+        : 'Đã nộp bài và chấm điểm hoàn tất';
       heading.textContent = `Kết quả: ${correctCount}/${total} câu đúng (${score10} / 10 điểm)`;
 
       if (correctCount / total >= 0.8) {
-        msg.textContent = 'Xuất sắc! Bạn đã nắm rất chắc kiến thức trọng tâm của học phần này.';
+        msg.textContent = 'Kết quả rất tốt. Bạn đã nắm vững kiến thức trọng tâm của học phần này.';
       } else if (correctCount / total >= 0.5) {
-        msg.textContent = 'Khá tốt! Hãy xem lại các câu tô đỏ bên dưới để củng cố phần kiến thức còn nhầm lẫn.';
+        msg.textContent = 'Khá tốt. Hãy đối chiếu các câu đánh dấu đỏ bên dưới để củng cố phần còn nhầm lẫn.';
       } else {
-        msg.textContent = 'Bạn nên ôn lại mục Đề cương online để nắm vững từ khóa trước khi làm lại đề nhé.';
+        msg.textContent = 'Bạn nên tra cứu lại mục Đề cương online để nắm chắc kiến thức trước khi thi lại.';
       }
 
       banner.classList.remove('hidden');
@@ -1661,9 +1660,9 @@
       document.querySelectorAll('.outline-tab-btn').forEach((btn) => {
         const active = btn.getAttribute('data-outline-tab') === filter;
         if (active) {
-          btn.className = 'outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm';
+          btn.className = 'outline-tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm';
         } else {
-          btn.className = 'outline-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+          btn.className = 'outline-tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100';
         }
       });
 
@@ -1789,11 +1788,11 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
-            <p class="text-base font-bold text-slate-800 dark:text-slate-200">Không tìm thấy câu hỏi phù hợp</p>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Hãy thử từ khóa ngắn gọn hơn (ví dụ: "quốc phòng", "biên giới", "mạng", "dân tộc").</p>
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">Không tìm thấy câu hỏi phù hợp</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Hãy thử từ khóa ngắn gọn hơn (ví dụ: "quốc phòng", "biên giới", "an ninh mạng").</p>
             <button type="button" onclick="clearOutlineSearch()"
-              class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">
+              class="inline-flex items-center h-8 px-3.5 rounded-lg text-xs font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
               Xóa bộ lọc tìm kiếm
             </button>
           </div>
@@ -1805,36 +1804,34 @@
         const optionsHtml = q.options.map((optText, optIdx) => {
           const isCorrect = optIdx === q.correctIndex;
           const rowClass = isCorrect
-            ? 'border-emerald-500/80 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 font-semibold'
-            : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/35 text-slate-600 dark:text-slate-300';
+            ? 'border-emerald-500/80 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 font-medium'
+            : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-300';
           const badgeClass = isCorrect
             ? 'bg-emerald-600 text-white'
-            : 'bg-white dark:bg-slate-700 text-slate-500 dark:text-slate-300 border border-slate-200 dark:border-slate-600';
+            : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700';
 
           return `
-            <div class="p-3 rounded-2xl border ${rowClass} flex items-start sm:items-center gap-3">
-              <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${badgeClass}">
+            <div class="p-3 rounded-lg border ${rowClass} flex items-start sm:items-center gap-3">
+              <span class="w-6 h-6 rounded text-xs font-semibold flex items-center justify-center shrink-0 ${badgeClass}">
                 ${OPTION_LETTERS[optIdx]}
               </span>
               <span class="text-sm leading-relaxed flex-1">${highlightKeyword(optText, query)}</span>
-              ${isCorrect ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white shrink-0">✓ Đáp án đúng</span>' : ''}
+              ${isCorrect ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-600 text-white shrink-0">${SVG_CHECK} Đáp án đúng</span>` : ''}
             </div>
           `;
         }).join('');
 
         return `
-          <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 p-5 sm:p-6 shadow-card space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">
-                  ${q.moduleBadge}
-                </span>
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Câu ${q.origNum || (idx + 1)}</span>
-                ${q.topic ? `<span class="text-xs text-slate-400 dark:text-slate-500">• ${highlightKeyword(q.topic, query)}</span>` : ''}
-              </div>
+          <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-3.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+                ${q.moduleBadge}
+              </span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">Câu ${q.origNum || (idx + 1)}</span>
+              ${q.topic ? `<span class="text-xs text-slate-400 dark:text-slate-500 truncate">• ${highlightKeyword(q.topic, query)}</span>` : ''}
             </div>
 
-            <h3 class="text-base font-bold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line">
+            <h3 class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-line">
               ${highlightKeyword(q.question, query)}
             </h3>
 
@@ -1843,8 +1840,8 @@
             </div>
 
             ${q.explanation ? `
-              <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60 p-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                <strong class="text-slate-800 dark:text-slate-100">Ghi nhớ:</strong> ${highlightKeyword(q.explanation, query)}
+              <div class="rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 p-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong class="font-medium text-slate-900 dark:text-slate-100">Ghi nhớ:</strong> ${highlightKeyword(q.explanation, query)}
               </div>
             ` : ''}
           </article>
@@ -1978,7 +1975,7 @@
       const topics = getSoftSkillsTopics();
       if (topics.length === 0) {
         container.innerHTML = `
-          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">
             Chưa tìm thấy dữ liệu <code>kyNangMemData</code> trong <code>js/data.js</code>.
           </div>
         `;
@@ -1996,53 +1993,51 @@
         const hasActiveVideo = state.softSkills.activeTopicIdx === tIdx;
 
         const cardBorder = hasActiveVideo
-          ? 'border-indigo-400/80 dark:border-indigo-500/70'
-          : 'border-slate-200/85 dark:border-slate-800';
+          ? 'border-slate-400 dark:border-slate-600'
+          : 'border-slate-200 dark:border-slate-800';
 
         const lessonsHtml = videos.map((v, vIdx) => {
           const isPlaying = hasActiveVideo && state.softSkills.activeVideoIdx === vIdx;
           const rowCls = isPlaying
-            ? 'bg-indigo-50/90 dark:bg-indigo-950/45 border-indigo-400 dark:border-indigo-600'
-            : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/70 hover:border-indigo-300 dark:hover:border-indigo-700';
+            ? 'bg-slate-100/90 dark:bg-slate-800 border-slate-400 dark:border-slate-600'
+            : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700';
 
           return `
-            <div class="rounded-2xl border ${rowCls} p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+            <div class="rounded-lg border ${rowCls} p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors">
               <div class="flex items-start sm:items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl ${isPlaying ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 border border-slate-200 dark:border-slate-600'} flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z"/>
+                <div class="w-8 h-8 rounded-lg ${isPlaying ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'} flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 3 20 12 6 21 6 3"/>
                   </svg>
                 </div>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2">
-                    <h4 class="text-sm sm:text-base font-bold ${isPlaying ? 'text-indigo-900 dark:text-indigo-200' : 'text-slate-900 dark:text-white'} leading-snug">
+                    <h4 class="text-sm font-medium text-slate-900 dark:text-slate-100 leading-snug">
                       ${escapeHtml(v.title)}
                     </h4>
-                    ${isPlaying ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-600 text-white">Đang xem</span>' : ''}
+                    ${isPlaying ? '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Đang xem</span>' : ''}
                   </div>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
-                    YouTube ID: ${escapeHtml(v.videoId)}
+                    ID: ${escapeHtml(v.videoId)}
                   </p>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <button type="button" onclick="playSoftSkillsVideo(${tIdx}, ${vIdx})"
-                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold ${isPlaying ? 'bg-indigo-700 text-white' : 'bg-indigo-600 hover:bg-indigo-700 text-white'} shadow-sm shadow-indigo-600/20 transition-all">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z"/>
+                  class="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 3 20 12 6 21 6 3"/>
                   </svg>
-                  ${isPlaying ? 'Đang phát' : 'Xem video'}
+                  <span>${isPlaying ? 'Đang phát' : 'Xem video'}</span>
                 </button>
 
                 <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-                  <svg class="w-3.5 h-3.5 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+                  <span>Mở trên YouTube</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
                   </svg>
-                  Mở trên YouTube
                 </a>
               </div>
             </div>
@@ -2050,33 +2045,33 @@
         }).join('');
 
         return `
-          <article class="rounded-3xl bg-white dark:bg-slate-900 border ${cardBorder} shadow-card overflow-hidden transition-all">
+          <article class="rounded-xl bg-white dark:bg-slate-900 border ${cardBorder} overflow-hidden transition-colors">
             <button type="button" onclick="toggleSoftSkillsTopic('${escapeHtml(topic.id)}')"
               aria-expanded="${isOpen ? 'true' : 'false'}"
-              class="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+              class="w-full text-left p-5 flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
               <div class="space-y-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/70 dark:text-indigo-300">
+                  <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
                     ${escapeHtml(topic.sessionBadge || ('Chuyên đề ' + (tIdx + 1)))}
                   </span>
-                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                     ${videos.length} bài giảng video
                   </span>
                 </div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug">
                   ${escapeHtml(topic.title)}
                 </h3>
                 ${topic.shortDesc ? `<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">${escapeHtml(topic.shortDesc)}</p>` : ''}
               </div>
 
-              <span class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 flex items-center justify-center shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300' : ''}">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
+              <span class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6"/>
                 </svg>
               </span>
             </button>
 
-            <div class="${isOpen ? 'block' : 'hidden'} px-5 sm:px-6 pb-5 sm:pb-6 pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+            <div class="${isOpen ? 'block' : 'hidden'} px-5 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
               ${lessonsHtml}
             </div>
           </article>
@@ -2141,10 +2136,10 @@
       dlBtn.setAttribute('download', doc.fileName || 'tai-lieu.pdf');
 
       if (Array.isArray(doc.bookmarks) && doc.bookmarks.length > 0) {
-        bookmarksBar.innerHTML = `<span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Chuyển nhanh:</span>` +
+        bookmarksBar.innerHTML = `<span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Chuyển nhanh:</span>` +
           doc.bookmarks.map((bm) => `
             <button type="button" onclick="openKtmtPdfReader(${docIdx}, ${bm.page})"
-              class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 dark:bg-slate-800 dark:hover:bg-sky-950/50 text-slate-700 dark:text-slate-200 transition-colors">
+              class="px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
               ${escapeHtml(bm.label)}
             </button>
           `).join('');
@@ -2156,7 +2151,6 @@
         bookmarksBar.classList.remove('flex');
       }
 
-      // Làm mới src để trình duyệt nhảy đúng trang khi bấm mục lục
       iframe.setAttribute('src', '');
       setTimeout(() => {
         iframe.setAttribute('src', pdfUrl);
@@ -2213,11 +2207,11 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center space-y-2.5">
-            <p class="text-base font-bold text-slate-800 dark:text-slate-200">Không tìm thấy tài liệu PDF phù hợp</p>
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center space-y-2.5">
+            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">Không tìm thấy tài liệu PDF phù hợp</p>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Hãy thử từ khóa khác hoặc xóa bộ lọc tìm kiếm.</p>
             <button type="button" onclick="clearKtmtSearch()"
-              class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white">
+              class="inline-flex items-center h-8 px-3.5 rounded-lg text-xs font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
               Xóa tìm kiếm
             </button>
           </div>
@@ -2228,8 +2222,8 @@
       container.innerHTML = filtered.map((doc) => {
         const isReading = state.ktmt.activeDocIdx === doc.origIdx;
         const borderCls = isReading
-          ? 'border-sky-500/80 dark:border-sky-500/70 ring-1 ring-sky-500/25'
-          : 'border-slate-200/85 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-700';
+          ? 'border-slate-400 dark:border-slate-600'
+          : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700';
 
         const metaParts = [
           doc.fileName ? `docs/${doc.fileName}` : '',
@@ -2239,26 +2233,25 @@
         ].filter(Boolean);
 
         return `
-          <article class="rounded-3xl bg-white dark:bg-slate-900 border ${borderCls} p-5 sm:p-6 shadow-card transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <article class="rounded-xl bg-white dark:bg-slate-900 border ${borderCls} p-5 sm:p-6 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div class="flex items-start gap-4 min-w-0">
-              <!-- Icon PDF -->
-              <div class="w-12 h-14 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 flex flex-col items-center justify-center shrink-0 shadow-sm">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <div class="w-11 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 flex flex-col items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
                   <polyline points="14 2 14 8 20 8"></polyline>
                 </svg>
-                <span class="text-[10px] font-extrabold tracking-wider mt-0.5">PDF</span>
+                <span class="text-[9px] font-semibold tracking-wider mt-0.5">PDF</span>
               </div>
 
               <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                  <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug">
                     ${highlightKeyword(doc.title, query)}
                   </h3>
-                  ${isReading ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-600 text-white">Đang mở đọc</span>' : ''}
+                  ${isReading ? '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Đang mở đọc</span>' : ''}
                 </div>
 
-                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                   ${highlightKeyword(metaParts.join(' • '), query)}
                 </p>
 
@@ -2270,29 +2263,32 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
+            <div class="flex flex-wrap items-center gap-2 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 dark:border-slate-800">
               <button type="button" onclick="openKtmtPdfReader(${doc.origIdx})"
-                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${isReading ? 'bg-sky-700 text-white' : 'bg-sky-600 hover:bg-sky-700 text-white'} shadow-sm shadow-sky-600/20 transition-all">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                   <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
                 </svg>
-                ${isReading ? 'Đang đọc' : 'Đọc trực tiếp'}
+                <span>${isReading ? 'Đang đọc' : 'Đọc trực tiếp'}</span>
               </button>
 
               <a href="${escapeHtml(doc.path)}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-sky-200 dark:border-sky-800 bg-sky-50/70 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 transition-colors">
-                Mở toàn màn hình ↗
+                class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+                <span>Mở toàn màn hình</span>
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                </svg>
               </a>
 
               <a href="${escapeHtml(doc.path)}" download="${escapeHtml(doc.fileName || 'tai-lieu.pdf')}"
-                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                Tải về PDF
+                <span>Tải về PDF</span>
               </a>
             </div>
           </article>
@@ -2319,7 +2315,7 @@
       const mod = document.getElementById('report-module').value;
       document.getElementById('report-detail').value = '';
       closeModal('report-modal');
-      showToast('Đã ghi nhận góp ý cho ' + mod + '. Cảm ơn bạn!');
+      showToast('Đã ghi nhận phản hồi cho ' + mod + '. Cảm ơn bạn!');
     }
 
     function calculateCourseGrade() {
@@ -2337,10 +2333,10 @@
       const passed = total >= 5.0;
       const box = document.getElementById('grade-calc-output');
       box.innerHTML = `
-        <p class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">Điểm tổng kết dự kiến (10% - 20% - 70%)</p>
-        <p class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">${total.toFixed(1)} — Điểm chữ ${letter}</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400">
-          ${passed ? '✅ Đủ điều kiện xét cấp chứng chỉ GDQP-AN' : '⚠️ Cần cải thiện điểm thi cuối kỳ (yêu cầu trung bình ≥ 5.0)'}
+        <p class="text-xs text-slate-500 dark:text-slate-400">Điểm tổng kết dự kiến (10% - 20% - 70%)</p>
+        <p class="text-2xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">${total.toFixed(1)} — Điểm chữ ${letter}</p>
+        <p class="text-xs ${passed ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}">
+          ${passed ? 'Đủ điều kiện hoàn thành học phần (từ 5.0 trở lên)' : 'Cần cải thiện điểm thi cuối kỳ (yêu cầu trung bình từ 5.0)'}
         </p>
       `;
     }
@@ -2351,10 +2347,10 @@
       if (!code) return;
       document.getElementById('login-btn-label').textContent = code.toUpperCase();
       closeModal('login-modal');
-      showToast('Xin chào sinh viên ' + code.toUpperCase() + '!');
+      showToast('Xin chào sinh viên ' + code.toUpperCase());
     }
 
-    // Đồng bộ số lượng câu hỏi thực tế từ js/data.js lên giao diện trang chủ & modal
+    // Đồng bộ số lượng thực tế từ js/data.js lên giao diện (không dùng emoji)
     (function syncPortalCounters() {
       const m1 = getModuleData('hp1');
       const m2 = getModuleData('hp2');
@@ -2365,7 +2361,7 @@
 
       const totalBadge = document.getElementById('azota-total-badge');
       if (totalBadge && (c1 + c2) > 0) {
-        totalBadge.textContent = `📚 ${c1 + c2} câu (HP1 & HP2)`;
+        totalBadge.textContent = `${c1 + c2} câu hỏi (HP1 & HP2)`;
       }
       const card2Hp1 = document.getElementById('card2-hp1-meta');
       if (card2Hp1 && c1 > 0) {
@@ -2389,7 +2385,7 @@
         const totalVideos = knmTopics.reduce((acc, t) => acc + ((t.videos && t.videos.length) || 0), 0);
         const knmHomeBadge = document.getElementById('knm-home-stats-badge');
         const knmHeaderBadge = document.getElementById('softskills-header-badge');
-        if (knmHomeBadge) knmHomeBadge.textContent = `🎬 ${knmTopics.length} chuyên đề • ${totalVideos} video`;
+        if (knmHomeBadge) knmHomeBadge.textContent = `${knmTopics.length} chuyên đề • ${totalVideos} video`;
         if (knmHeaderBadge) knmHeaderBadge.textContent = `${knmTopics.length} chuyên đề • ${totalVideos} bài giảng`;
       }
 
@@ -2400,8 +2396,8 @@
         const ktmtHeaderBadge = document.getElementById('ktmt-header-badge');
         if (ktmtHomeBadge) {
           ktmtHomeBadge.textContent = totalPages > 0
-            ? `📄 ${ktmtDocs.length} tài liệu PDF • ${totalPages} trang`
-            : `📄 ${ktmtDocs.length} tài liệu PDF`;
+            ? `${ktmtDocs.length} tài liệu PDF • ${totalPages} trang`
+            : `${ktmtDocs.length} tài liệu PDF`;
         }
         if (ktmtHeaderBadge) {
           ktmtHeaderBadge.textContent = `${ktmtDocs.length} tài liệu PDF`;
