@@ -81,6 +81,9 @@
     .dark .thin-scroll::-webkit-scrollbar-thumb {
       background: rgba(71, 85, 105, 0.7);
     }
+    .overline {
+      text-decoration: overline;
+    }
   </style>
 </head>
 
@@ -312,7 +315,7 @@
                       <circle cx="12" cy="12" r="10"/>
                       <polyline points="12 6 12 12 16 14"/>
                     </svg>
-                    <span>15 phút / lượt</span>
+                    <span>Tùy chọn thời gian</span>
                   </span>
                 </div>
               </div>
@@ -357,7 +360,7 @@
                     Thi online Học phần 1+2 quân sự - Không giới hạn số lần làm bài
                   </h2>
                   <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Phòng thi bấm giờ tự động 15 phút hoặc tra cứu toàn bộ ngân hàng câu hỏi kèm đáp án đúng.
+                    Chủ động chọn thời gian làm bài (15–90 phút hoặc không giới hạn) và tra cứu toàn bộ ngân hàng câu hỏi kèm đáp án đúng.
                   </p>
                 </div>
 
@@ -375,7 +378,7 @@
                       </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                      <button type="button" onclick="startExam('hp1', 'Thi online')"
+                      <button type="button" onclick="openExamSetup('hp1', 'Thi online')"
                         class="inline-flex items-center justify-center h-8 px-3.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
                         Thi ngay
                       </button>
@@ -398,7 +401,7 @@
                       </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                      <button type="button" onclick="startExam('hp2', 'Thi online')"
+                      <button type="button" onclick="openExamSetup('hp2', 'Thi online')"
                         class="inline-flex items-center justify-center h-8 px-3.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
                         Thi ngay
                       </button>
@@ -509,29 +512,35 @@
                 <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-600 dark:text-slate-400">
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
                     <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    <span id="ktmt-home-quiz-badge" class="tabular-nums">349 câu thi thử</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
+                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
                       <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
                     </svg>
                     <span>Đọc PDF trực tiếp</span>
                   </span>
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800">
-                    <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="7 10 12 15 17 10"/>
-                      <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                    <span>Hỗ trợ tải về</span>
-                  </span>
                 </div>
               </div>
 
-              <div class="pt-5 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                <button type="button" onclick="openKtmtView()"
-                  class="flex-1 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
-                  <span>Xem tài liệu</span>
+              <div class="pt-5 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openExamSetup('ktmt', 'Thi thử')"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors whitespace-nowrap">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                    <polygon points="6 3 20 12 6 21 6 3"></polygon>
                   </svg>
+                  <span>Thi thử</span>
+                </button>
+                <button type="button" onclick="openOutlineView('ktmt')"
+                  class="inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap">
+                  <span>Đề cương</span>
+                </button>
+                <button type="button" onclick="openKtmtView()"
+                  class="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap">
+                  <span>Xem tài liệu</span>
                 </button>
               </div>
             </article>
@@ -605,6 +614,10 @@
             <button type="button" onclick="restartCurrentExam()"
               class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
               Làm lại đề này
+            </button>
+            <button type="button" onclick="reconfigureCurrentExam()"
+              class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+              Đổi thời gian
             </button>
             <button type="button" onclick="openOutlineFromExam()"
               class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium border border-slate-200 dark:border-slate-800 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
@@ -688,7 +701,7 @@
         <!-- Bộ lọc Học phần + Bài + Ô tìm kiếm từ khóa -->
         <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-lg border border-slate-200/60 dark:border-slate-700/60">
+            <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-lg border border-slate-200/60 dark:border-slate-700/60">
               <button type="button" data-outline-tab="hp1" onclick="setOutlineFilter('hp1')"
                 class="outline-tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors">
                 Học phần 1
@@ -700,6 +713,10 @@
               <button type="button" data-outline-tab="all" onclick="setOutlineFilter('all')"
                 class="outline-tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors">
                 Tất cả (HP1 + HP2)
+              </button>
+              <button type="button" data-outline-tab="ktmt" onclick="setOutlineFilter('ktmt')"
+                class="outline-tab-btn px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors">
+                Kiến trúc máy tính
               </button>
             </div>
 
@@ -888,6 +905,44 @@
         </div>
       </div>
 
+      <!-- Khối Thi thử & Đề cương trắc nghiệm Kiến trúc máy tính -->
+      <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+                Đề cương trắc nghiệm
+              </span>
+              <span id="ktmt-quiz-stats-badge" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                349 câu hỏi • 5 chuyên đề
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+              Thi thử &amp; Ôn tập Đề cương Kiến trúc máy tính
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Làm bài thi thử toàn bộ học phần hoặc theo từng chương với thời gian tùy chọn. Đáp án được giải theo bài giảng Kiến trúc máy tính UTT để sinh viên tự đối chiếu.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="openExamSetup('ktmt', 'Thi thử')"
+              class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+              <span>Thi thử toàn bộ</span>
+            </button>
+            <button type="button" onclick="openOutlineView('ktmt')"
+              class="inline-flex items-center justify-center h-9 px-3.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors">
+              <span>Xem đề cương (349 câu)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="ktmt-chapters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800"></div>
+      </div>
+
       <!-- Danh sách tài liệu PDF -->
       <div id="ktmt-docs-list" class="space-y-3.5"></div>
 
@@ -983,7 +1038,7 @@
             Chọn học phần làm bài
           </h3>
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            Hệ thống mở phòng luyện đề bấm giờ 15 phút tương ứng với học phần bạn chọn.
+            Chọn học phần bên dưới để thiết lập thời gian làm bài và bắt đầu luyện đề.
           </p>
         </div>
         <button type="button" onclick="closeModal('azota-modal')" aria-label="Đóng hộp thoại"
@@ -993,7 +1048,7 @@
       </div>
 
       <div class="space-y-2.5">
-        <button type="button" onclick="closeModal('azota-modal'); startExam('hp1', 'Azota');"
+        <button type="button" onclick="closeModal('azota-modal'); openExamSetup('hp1', 'Azota');"
           class="w-full text-left rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 bg-slate-50/60 hover:bg-slate-50 dark:bg-slate-800/40 dark:hover:bg-slate-800 p-4 transition-colors group flex items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
@@ -1001,7 +1056,7 @@
               <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Học phần 1</span>
             </div>
             <p id="azota-hp1-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-              Đường lối quốc phòng và an ninh của Đảng • 210 câu / 15 phút
+              Đường lối quốc phòng và an ninh của Đảng • 210 câu / Tùy chọn giờ
             </p>
           </div>
           <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1009,7 +1064,7 @@
           </svg>
         </button>
 
-        <button type="button" onclick="closeModal('azota-modal'); startExam('hp2', 'Azota');"
+        <button type="button" onclick="closeModal('azota-modal'); openExamSetup('hp2', 'Azota');"
           class="w-full text-left rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 bg-slate-50/60 hover:bg-slate-50 dark:bg-slate-800/40 dark:hover:bg-slate-800 p-4 transition-colors group flex items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
@@ -1017,7 +1072,23 @@
               <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Học phần 2</span>
             </div>
             <p id="azota-hp2-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
-              Công tác quốc phòng và an ninh • 210 câu / 15 phút
+              Công tác quốc phòng và an ninh • 210 câu / Tùy chọn giờ
+            </p>
+          </div>
+          <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+
+        <button type="button" onclick="closeModal('azota-modal'); openExamSetup('ktmt', 'Azota');"
+          class="w-full text-left rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 bg-slate-50/60 hover:bg-slate-50 dark:bg-slate-800/40 dark:hover:bg-slate-800 p-4 transition-colors group flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">KTMT</span>
+              <span class="text-sm font-semibold text-slate-900 dark:text-slate-100">Kiến trúc máy tính</span>
+            </div>
+            <p id="azota-ktmt-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
+              Đề cương Chương 1 – Chương 4 • 349 câu / Tùy chọn giờ
             </p>
           </div>
           <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-100 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1030,6 +1101,95 @@
         <button type="button" onclick="closeModal('azota-modal')"
           class="h-8 px-3.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
           Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1B: Thiết lập Thời gian & Phạm vi làm bài (Dùng chung cho Quân sự & Kiến trúc máy tính) -->
+  <div id="exam-setup-modal" role="dialog" aria-modal="true" aria-labelledby="exam-setup-title"
+    class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-5 animate-view">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <span id="exam-setup-badge" class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            Thi online
+          </span>
+          <h3 id="exam-setup-title" class="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 truncate">
+            Thiết lập bài thi
+          </h3>
+          <p id="exam-setup-subtitle" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Chọn phạm vi câu hỏi và thời gian làm bài phù hợp với nhu cầu ôn luyện.
+          </p>
+        </div>
+        <button type="button" onclick="closeModal('exam-setup-modal')" aria-label="Đóng hộp thoại"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 flex items-center justify-center transition-colors shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <p class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">
+            Chọn chương / phạm vi câu hỏi
+          </p>
+          <input type="hidden" id="exam-setup-chapter" value="all" />
+          <div id="exam-setup-chapter-list" role="radiogroup" aria-label="Chọn chương" class="thin-scroll max-h-60 overflow-y-auto space-y-1.5 pr-1"></div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-300">
+            Thời gian làm bài
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-dur="15" onclick="selectExamDuration(15)"
+              class="exam-dur-btn h-9 rounded-lg text-xs font-medium border transition-colors tabular-nums">
+              15 phút
+            </button>
+            <button type="button" data-dur="30" onclick="selectExamDuration(30)"
+              class="exam-dur-btn h-9 rounded-lg text-xs font-medium border transition-colors tabular-nums">
+              30 phút
+            </button>
+            <button type="button" data-dur="45" onclick="selectExamDuration(45)"
+              class="exam-dur-btn h-9 rounded-lg text-xs font-medium border transition-colors tabular-nums">
+              45 phút
+            </button>
+            <button type="button" data-dur="60" onclick="selectExamDuration(60)"
+              class="exam-dur-btn h-9 rounded-lg text-xs font-medium border transition-colors tabular-nums">
+              60 phút
+            </button>
+            <button type="button" data-dur="90" onclick="selectExamDuration(90)"
+              class="exam-dur-btn h-9 rounded-lg text-xs font-medium border transition-colors tabular-nums">
+              90 phút
+            </button>
+            <button type="button" data-dur="0" onclick="selectExamDuration(0)"
+              class="exam-dur-btn h-9 rounded-lg text-xs font-medium border transition-colors">
+              Không giới hạn
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <label for="exam-custom-minutes" class="text-xs text-slate-500 dark:text-slate-400">
+              Hoặc tự nhập số phút (1–300):
+            </label>
+            <input id="exam-custom-minutes" type="number" min="1" max="300" step="1" placeholder="VD: 25"
+              oninput="handleCustomDurationInput(this.value)"
+              class="w-24 h-8 px-2.5 rounded-lg text-xs font-medium tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400/30" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" onclick="closeModal('exam-setup-modal')"
+          class="h-9 px-3.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          Hủy
+        </button>
+        <button type="button" onclick="confirmExamSetup()"
+          class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+          <span>Bắt đầu làm bài</span>
         </button>
       </div>
     </div>
@@ -1217,12 +1377,20 @@
       outlineFilter: 'hp1', // 'hp1' | 'hp2' | 'all'
       exam: {
         moduleId: 'hp1',
+        chapterCode: 'all',
+        durationMinutes: 15,
         sourceLabel: 'Thi online',
         questions: [],
         answers: {},
         submitted: false,
         remainingSeconds: 15 * 60,
         timerId: null
+      },
+      examSetup: {
+        moduleId: 'hp1',
+        sourceLabel: 'Thi online',
+        durationMinutes: 15,
+        userPickedDuration: false
       },
       softSkills: {
         expandedIds: { knm_cd1: true },
@@ -1335,7 +1503,11 @@
     function handleBreadcrumbSubjectClick() {
       if (state.currentView === 'softskills') {
         openSoftSkillsView();
-      } else if (state.currentView === 'ktmt') {
+      } else if (
+        state.currentView === 'ktmt' ||
+        (state.currentView === 'exam' && state.exam.moduleId === 'ktmt') ||
+        (state.currentView === 'outline' && state.outlineFilter === 'ktmt')
+      ) {
         openKtmtView();
       } else {
         navigateToHome();
@@ -1367,71 +1539,215 @@
       switchView('home');
     }
 
-    // ==================== PHÒNG THI TRẮC NGHIỆM (15 PHÚT) ====================
+    // ==================== PHÒNG THI TRẮC NGHIỆM (TÙY CHỌN THỜI GIAN) ====================
     function getModuleData(moduleId) {
       const data = window.STUDY_PORTAL_DATA && window.STUDY_PORTAL_DATA.modules;
       return (data && data[moduleId]) ? data[moduleId] : null;
     }
 
-    function startExam(moduleId, sourceLabel) {
+    function filterQuestionsByChapter(questions, chapterCode) {
+      if (!chapterCode || chapterCode === 'all') return questions.slice();
+      return questions.filter(
+        (q) => q.chapterCode === chapterCode || (q.topic || '').startsWith(chapterCode + ':')
+      );
+    }
+
+    function syncDurationButtonsUI() {
+      const cur = state.examSetup.durationMinutes;
+      const presets = [15, 30, 45, 60, 90, 0];
+      document.querySelectorAll('.exam-dur-btn').forEach((btn) => {
+        const val = parseInt(btn.getAttribute('data-dur'), 10);
+        const active = val === cur;
+        btn.className = active
+          ? 'exam-dur-btn h-9 rounded-lg text-xs font-semibold border transition-colors tabular-nums bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
+          : 'exam-dur-btn h-9 rounded-lg text-xs font-medium border transition-colors tabular-nums bg-white hover:bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-300 dark:border-slate-800';
+      });
+      const customInput = document.getElementById('exam-custom-minutes');
+      if (customInput) {
+        if (cur > 0 && presets.indexOf(cur) === -1) {
+          customInput.value = String(cur);
+        } else if (presets.indexOf(cur) !== -1) {
+          customInput.value = '';
+        }
+      }
+    }
+
+    function selectExamDuration(minutes) {
+      state.examSetup.durationMinutes = minutes;
+      state.examSetup.userPickedDuration = true;
+      syncDurationButtonsUI();
+    }
+
+    function handleCustomDurationInput(rawVal) {
+      const num = parseInt(rawVal, 10);
+      if (!isNaN(num) && num >= 1) {
+        state.examSetup.durationMinutes = Math.min(300, num);
+        state.examSetup.userPickedDuration = true;
+        document.querySelectorAll('.exam-dur-btn').forEach((btn) => {
+          const val = parseInt(btn.getAttribute('data-dur'), 10);
+          const active = val === state.examSetup.durationMinutes;
+          btn.className = active
+            ? 'exam-dur-btn h-9 rounded-lg text-xs font-semibold border transition-colors tabular-nums bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
+            : 'exam-dur-btn h-9 rounded-lg text-xs font-medium border transition-colors tabular-nums bg-white hover:bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-300 dark:border-slate-800';
+        });
+      }
+    }
+
+    function openExamSetup(moduleId, sourceLabel, presetChapter) {
       const mod = getModuleData(moduleId);
       if (!mod) {
         showToast('Không tìm thấy dữ liệu câu hỏi trong js/data.js');
         return;
       }
 
+      state.examSetup.moduleId = moduleId;
+      state.examSetup.sourceLabel = sourceLabel || 'Thi online';
+      if (!state.examSetup.userPickedDuration) {
+        state.examSetup.durationMinutes = mod.durationMinutes || 15;
+      }
+
+      document.getElementById('exam-setup-badge').textContent = state.examSetup.sourceLabel;
+      document.getElementById('exam-setup-title').textContent = mod.name;
+      document.getElementById('exam-setup-subtitle').textContent = mod.fullTitle;
+
+      const hasPreset = presetChapter && Array.isArray(mod.chapters) && mod.chapters.some((c) => c.code === presetChapter);
+      renderExamChapterList(mod, hasPreset ? presetChapter : 'all');
+
+      syncDurationButtonsUI();
+      openModal('exam-setup-modal');
+    }
+
+    function renderExamChapterList(mod, selectedCode) {
+      document.getElementById('exam-setup-chapter').value = selectedCode;
+      const items = [{ code: 'all', label: `Toàn bộ ${mod.name}`, cnt: mod.questions.length }]
+        .concat((mod.chapters || []).map((ch) => ({
+          code: ch.code,
+          label: `${ch.code}: ${ch.title}`,
+          cnt: filterQuestionsByChapter(mod.questions, ch.code).length
+        })));
+      document.getElementById('exam-setup-chapter-list').innerHTML = items.map((it) => {
+        const active = it.code === selectedCode;
+        const cls = active
+          ? 'border-slate-900 bg-slate-50 dark:border-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium'
+          : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300';
+        return `
+          <button type="button" role="radio" aria-checked="${active}" onclick="selectExamChapter('${escapeHtml(it.code)}')"
+            class="w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-center justify-between gap-3 transition-colors ${cls}">
+            <span class="truncate">${escapeHtml(it.label)}</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 tabular-nums shrink-0">${it.cnt} câu</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectExamChapter(code) {
+      const mod = getModuleData(state.examSetup.moduleId);
+      if (mod) renderExamChapterList(mod, code);
+    }
+
+    function confirmExamSetup() {
+      const chSelect = document.getElementById('exam-setup-chapter');
+      const chapterCode = chSelect ? chSelect.value : 'all';
+      closeModal('exam-setup-modal');
+      startExam(
+        state.examSetup.moduleId,
+        state.examSetup.sourceLabel,
+        state.examSetup.durationMinutes,
+        chapterCode
+      );
+    }
+
+    function startExam(moduleId, sourceLabel, customDurationMinutes, chapterCode) {
+      const mod = getModuleData(moduleId);
+      if (!mod) {
+        showToast('Không tìm thấy dữ liệu câu hỏi trong js/data.js');
+        return;
+      }
+
+      const pool = filterQuestionsByChapter(mod.questions, chapterCode);
+      if (pool.length === 0) {
+        showToast('Không có câu hỏi nào trong phạm vi đã chọn');
+        return;
+      }
+
       stopExamTimer();
 
+      const dur = typeof customDurationMinutes === 'number'
+        ? customDurationMinutes
+        : (mod.durationMinutes || 15);
+
       state.exam.moduleId = moduleId;
+      state.exam.chapterCode = chapterCode || 'all';
+      state.exam.durationMinutes = dur;
       state.exam.sourceLabel = sourceLabel || 'Thi online';
-      state.exam.questions = mod.questions.slice();
+      state.exam.questions = pool;
       state.exam.answers = {};
       state.exam.submitted = false;
-      state.exam.remainingSeconds = (mod.durationMinutes || 15) * 60;
+      state.exam.remainingSeconds = dur > 0 ? dur * 60 : 0;
 
-      document.getElementById('exam-mode-badge').textContent = state.exam.sourceLabel;
-      document.getElementById('exam-module-title').textContent = mod.name;
-      document.getElementById('exam-module-subtitle').textContent = mod.fullTitle;
+      const chSuffix = (chapterCode && chapterCode !== 'all') ? ` • ${chapterCode}` : '';
+      const durLabel = dur > 0 ? `${dur} phút` : 'Không giới hạn';
+      document.getElementById('exam-mode-badge').textContent = `${state.exam.sourceLabel} • ${durLabel}`;
+      document.getElementById('exam-module-title').textContent = mod.name + chSuffix;
+      document.getElementById('exam-module-subtitle').textContent = `${mod.fullTitle} (${pool.length} câu)`;
       document.getElementById('exam-result-banner').classList.add('hidden');
       document.getElementById('exam-submit-top-btn').classList.remove('hidden');
       document.getElementById('exam-submit-side-btn').classList.remove('hidden');
 
-      setBreadcrumbSubject('Học phần quân sự');
-      setBreadcrumbSub(state.exam.sourceLabel + ' • ' + mod.name);
-      updateNavHighlight('home');
+      setBreadcrumbSubject(mod.subjectName || (moduleId === 'ktmt' ? 'Học phần Kiến trúc máy tính' : 'Học phần quân sự'));
+      setBreadcrumbSub(state.exam.sourceLabel + ' • ' + mod.name + chSuffix);
+      updateNavHighlight(moduleId === 'ktmt' ? 'ktmt' : 'home');
       switchView('exam');
 
       renderExamQuestions();
       renderExamPalette();
       updateTimerUI();
 
-      state.exam.timerId = setInterval(() => {
-        state.exam.remainingSeconds -= 1;
-        updateTimerUI();
-        if (state.exam.remainingSeconds <= 0) {
-          stopExamTimer();
-          submitExam(true);
-        }
-      }, 1000);
+      if (dur > 0) {
+        state.exam.timerId = setInterval(() => {
+          state.exam.remainingSeconds -= 1;
+          updateTimerUI();
+          if (state.exam.remainingSeconds <= 0) {
+            stopExamTimer();
+            submitExam(true);
+          }
+        }, 1000);
+      }
     }
 
     function restartCurrentExam() {
-      startExam(state.exam.moduleId, state.exam.sourceLabel);
+      startExam(
+        state.exam.moduleId,
+        state.exam.sourceLabel,
+        state.exam.durationMinutes,
+        state.exam.chapterCode
+      );
+    }
+
+    function reconfigureCurrentExam() {
+      openExamSetup(state.exam.moduleId, state.exam.sourceLabel, state.exam.chapterCode);
     }
 
     function openOutlineFromExam() {
-      openOutlineView(state.exam.moduleId);
+      openOutlineView(state.exam.moduleId, state.exam.chapterCode);
     }
 
     function updateTimerUI() {
+      const timerText = document.getElementById('exam-timer-text');
+      const timerBox = document.getElementById('exam-timer-box');
+      const baseCls = 'inline-flex items-center gap-2 h-9 px-3 rounded-lg font-mono text-sm font-semibold tabular-nums border ';
+
+      if (state.exam.durationMinutes === 0) {
+        timerText.textContent = 'Không giới hạn';
+        timerBox.className = baseCls + 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100';
+        return;
+      }
+
       const secs = Math.max(0, state.exam.remainingSeconds);
       const mm = String(Math.floor(secs / 60)).padStart(2, '0');
       const ss = String(secs % 60).padStart(2, '0');
-      const timerText = document.getElementById('exam-timer-text');
-      const timerBox = document.getElementById('exam-timer-box');
       timerText.textContent = mm + ':' + ss;
 
-      const baseCls = 'inline-flex items-center gap-2 h-9 px-3 rounded-lg font-mono text-sm font-semibold tabular-nums border ';
       if (secs <= 60 && !state.exam.submitted) {
         timerBox.className = baseCls + 'bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300';
       } else if (secs <= 180 && !state.exam.submitted) {
@@ -1447,6 +1763,23 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function formatMathHtml(escapedHtml) {
+      return String(escapedHtml).replace(/((?:[^\s<>]\u0305)+)/g, (m) => (
+        '<span class="overline">' + m.replace(/\u0305/g, '') + '</span>'
+      ));
+    }
+
+    function renderQuestionImages(q) {
+      if (!Array.isArray(q.images) || q.images.length === 0) return '';
+      const imgs = q.images.map((src) => `
+        <div class="rounded-lg bg-white p-2.5 border border-slate-200 dark:border-slate-700 overflow-x-auto">
+          <img src="${escapeHtml(src)}" alt="Hình minh họa câu hỏi" loading="lazy"
+            class="max-h-72 w-auto mx-auto object-contain select-none" />
+        </div>
+      `).join('');
+      return `<div class="mb-4 space-y-2">${imgs}</div>`;
     }
 
     function selectExamOption(qIndex, optIndex) {
@@ -1523,7 +1856,7 @@
               <span class="w-6 h-6 rounded text-xs font-semibold flex items-center justify-center shrink-0 ${letterStyle}">
                 ${OPTION_LETTERS[optIdx]}
               </span>
-              <span class="text-sm leading-relaxed flex-1">${escapeHtml(optText)}</span>
+              <span class="text-sm leading-relaxed flex-1">${formatMathHtml(escapeHtml(optText))}</span>
               ${rightNote}
             </button>
           `;
@@ -1531,7 +1864,7 @@
 
         const explanationHtml = submitted && q.explanation ? `
           <div class="mt-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 p-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            <strong class="font-medium text-slate-900 dark:text-slate-100">Giải thích:</strong> ${escapeHtml(q.explanation)}
+            <strong class="font-medium text-slate-900 dark:text-slate-100">Giải thích:</strong> ${formatMathHtml(escapeHtml(q.explanation))}
           </div>
         ` : '';
 
@@ -1547,9 +1880,9 @@
               ${statusBadge}
             </div>
 
-            <h4 class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed mb-4 whitespace-pre-line">
-              ${escapeHtml(q.question)}
-            </h4>
+            <h4 class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed mb-4 whitespace-pre-line">${formatMathHtml(escapeHtml(q.question))}</h4>
+
+            ${renderQuestionImages(q)}
 
             <div class="space-y-2">
               ${optionsHtml}
@@ -1616,7 +1949,7 @@
       const msg = document.getElementById('exam-result-message');
 
       tag.textContent = isAutoTimeout
-        ? 'Hết thời gian 15 phút — Tự động nộp bài'
+        ? `Hết thời gian ${state.exam.durationMinutes} phút — Tự động nộp bài`
         : 'Đã nộp bài và chấm điểm hoàn tất';
       heading.textContent = `Kết quả: ${correctCount}/${total} câu đúng (${score10} / 10 điểm)`;
 
@@ -1636,16 +1969,15 @@
     }
 
     // ==================== CHẾ ĐỘ XEM ĐỀ CƯƠNG ONLINE & TÌM KIẾM ====================
-    function openOutlineView(filterId) {
+    function openOutlineView(filterId, presetChapter) {
       stopExamTimer();
       state.outlineFilter = filterId || 'all';
       document.getElementById('outline-search-input').value = '';
       document.getElementById('outline-clear-search').classList.add('hidden');
 
-      setBreadcrumbSubject('Học phần quân sự');
       updateNavHighlight('outline');
       switchView('outline');
-      syncOutlineTabsUI();
+      syncOutlineTabsUI(presetChapter);
       renderOutlineQuestions();
     }
 
@@ -1655,7 +1987,7 @@
       renderOutlineQuestions();
     }
 
-    function syncOutlineTabsUI() {
+    function syncOutlineTabsUI(presetChapter) {
       const filter = state.outlineFilter;
       document.querySelectorAll('.outline-tab-btn').forEach((btn) => {
         const active = btn.getAttribute('data-outline-tab') === filter;
@@ -1671,18 +2003,15 @@
       const quickExamBtn = document.getElementById('outline-quick-exam-btn');
       const chapterSel = document.getElementById('outline-chapter-select');
 
-      if (filter === 'hp1') {
-        const m = getModuleData('hp1');
-        titleEl.textContent = 'Đề cương online — ' + (m ? m.name : 'Học phần 1');
+      if (filter === 'hp1' || filter === 'hp2' || filter === 'ktmt') {
+        const m = getModuleData(filter);
+        const fallbackName = filter === 'ktmt' ? 'Kiến trúc máy tính' : (filter === 'hp1' ? 'Học phần 1' : 'Học phần 2');
+        const labelName = m ? m.name : fallbackName;
+        titleEl.textContent = 'Đề cương online — ' + labelName;
         subEl.textContent = m ? `${m.fullTitle} (${m.questions.length} câu)` : '';
-        quickExamBtn.textContent = 'Thi ngay Học phần 1';
-        setBreadcrumbSub('Đề cương Học phần 1');
-      } else if (filter === 'hp2') {
-        const m = getModuleData('hp2');
-        titleEl.textContent = 'Đề cương online — ' + (m ? m.name : 'Học phần 2');
-        subEl.textContent = m ? `${m.fullTitle} (${m.questions.length} câu)` : '';
-        quickExamBtn.textContent = 'Thi ngay Học phần 2';
-        setBreadcrumbSub('Đề cương Học phần 2');
+        quickExamBtn.textContent = 'Thi thử ' + labelName;
+        setBreadcrumbSubject(filter === 'ktmt' ? 'Học phần Kiến trúc máy tính' : 'Học phần quân sự');
+        setBreadcrumbSub('Đề cương ' + labelName);
       } else {
         const m1 = getModuleData('hp1');
         const m2 = getModuleData('hp2');
@@ -1690,12 +2019,14 @@
         titleEl.textContent = 'Đề cương tổng hợp Học phần 1 & 2 Quân sự';
         subEl.textContent = `Tra cứu nhanh toàn bộ ${totalAll} câu hỏi trắc nghiệm kèm đáp án đúng.`;
         quickExamBtn.textContent = 'Chọn học phần thi thử';
+        setBreadcrumbSubject('Học phần quân sự');
         setBreadcrumbSub('Đề cương tổng hợp');
       }
 
       if (chapterSel) {
-        let chOptions = '<option value="all">Tất cả các bài</option>';
-        if (filter === 'hp1' || filter === 'hp2') {
+        const allLabel = filter === 'ktmt' ? 'Tất cả các chương' : 'Tất cả các bài';
+        let chOptions = `<option value="all">${allLabel}</option>`;
+        if (filter === 'hp1' || filter === 'hp2' || filter === 'ktmt') {
           const m = getModuleData(filter);
           if (m && Array.isArray(m.chapters)) {
             chOptions += m.chapters.map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)}: ${escapeHtml(c.title)}</option>`).join('');
@@ -1705,13 +2036,18 @@
           chapterSel.classList.add('hidden');
         }
         chapterSel.innerHTML = chOptions;
-        chapterSel.value = 'all';
+        const mCheck = getModuleData(filter);
+        const validPreset = presetChapter && mCheck && Array.isArray(mCheck.chapters) && mCheck.chapters.some((c) => c.code === presetChapter);
+        chapterSel.value = validPreset ? presetChapter : 'all';
       }
     }
 
     function startExamFromOutline() {
-      if (state.outlineFilter === 'hp1' || state.outlineFilter === 'hp2') {
-        startExam(state.outlineFilter, 'Thi online');
+      if (state.outlineFilter === 'hp1' || state.outlineFilter === 'hp2' || state.outlineFilter === 'ktmt') {
+        const chapterSel = document.getElementById('outline-chapter-select');
+        const selectedCh = (chapterSel && !chapterSel.classList.contains('hidden')) ? chapterSel.value : 'all';
+        const src = state.outlineFilter === 'ktmt' ? 'Thi thử' : 'Thi online';
+        openExamSetup(state.outlineFilter, src, selectedCh);
       } else {
         openModal('azota-modal');
       }
@@ -1762,6 +2098,8 @@
         pool = modulesObj.hp1.questions.map((q, i) => ({ ...q, moduleBadge: 'HP1', origNum: i + 1 }));
       } else if (state.outlineFilter === 'hp2' && modulesObj.hp2) {
         pool = modulesObj.hp2.questions.map((q, i) => ({ ...q, moduleBadge: 'HP2', origNum: i + 1 }));
+      } else if (state.outlineFilter === 'ktmt' && modulesObj.ktmt) {
+        pool = modulesObj.ktmt.questions.map((q, i) => ({ ...q, moduleBadge: 'KTMT', origNum: i + 1 }));
       } else {
         if (modulesObj.hp1) pool = pool.concat(modulesObj.hp1.questions.map((q, i) => ({ ...q, moduleBadge: 'HP1', origNum: i + 1 })));
         if (modulesObj.hp2) pool = pool.concat(modulesObj.hp2.questions.map((q, i) => ({ ...q, moduleBadge: 'HP2', origNum: i + 1 })));
@@ -1815,7 +2153,7 @@
               <span class="w-6 h-6 rounded text-xs font-semibold flex items-center justify-center shrink-0 ${badgeClass}">
                 ${OPTION_LETTERS[optIdx]}
               </span>
-              <span class="text-sm leading-relaxed flex-1">${highlightKeyword(optText, query)}</span>
+              <span class="text-sm leading-relaxed flex-1">${formatMathHtml(highlightKeyword(optText, query))}</span>
               ${isCorrect ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-600 text-white shrink-0">${SVG_CHECK} Đáp án đúng</span>` : ''}
             </div>
           `;
@@ -1831,9 +2169,9 @@
               ${q.topic ? `<span class="text-xs text-slate-400 dark:text-slate-500 truncate">• ${highlightKeyword(q.topic, query)}</span>` : ''}
             </div>
 
-            <h3 class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-line">
-              ${highlightKeyword(q.question, query)}
-            </h3>
+            <h3 class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-line">${formatMathHtml(highlightKeyword(q.question, query))}</h3>
+
+            ${renderQuestionImages(q)}
 
             <div class="space-y-2">
               ${optionsHtml}
@@ -1841,7 +2179,7 @@
 
             ${q.explanation ? `
               <div class="rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 p-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                <strong class="font-medium text-slate-900 dark:text-slate-100">Ghi nhớ:</strong> ${highlightKeyword(q.explanation, query)}
+                <strong class="font-medium text-slate-900 dark:text-slate-100">Ghi nhớ:</strong> ${formatMathHtml(highlightKeyword(q.explanation, query))}
               </div>
             ` : ''}
           </article>
@@ -2090,6 +2428,42 @@
       return [];
     }
 
+    function renderKtmtChapters() {
+      const grid = document.getElementById('ktmt-chapters-grid');
+      if (!grid) return;
+      const mod = getModuleData('ktmt');
+      if (!mod || !Array.isArray(mod.chapters) || mod.chapters.length === 0) {
+        grid.innerHTML = '';
+        return;
+      }
+      grid.innerHTML = mod.chapters.map((ch) => {
+        const cnt = filterQuestionsByChapter(mod.questions, ch.code).length;
+        return `
+          <div class="rounded-lg bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">${escapeHtml(ch.code)}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">${cnt} câu</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 mt-1 truncate" title="${escapeHtml(ch.title)}">
+                ${escapeHtml(ch.title)}
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openExamSetup('ktmt', 'Thi thử', '${escapeHtml(ch.code)}')"
+                class="h-8 px-3 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white transition-colors">
+                Thi thử
+              </button>
+              <button type="button" onclick="openOutlineView('ktmt', '${escapeHtml(ch.code)}')"
+                class="h-8 px-2.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+                Đề cương
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function openKtmtView() {
       stopExamTimer();
       setBreadcrumbSubject('Học phần Kiến trúc máy tính');
@@ -2102,6 +2476,7 @@
       const clearBtn = document.getElementById('ktmt-clear-search');
       if (clearBtn) clearBtn.classList.add('hidden');
 
+      renderKtmtChapters();
       renderKtmtDocs();
     }
 
@@ -2373,11 +2748,24 @@
       }
       const azotaHp1 = document.getElementById('azota-hp1-meta');
       if (azotaHp1 && c1 > 0) {
-        azotaHp1.textContent = `Đường lối quốc phòng và an ninh của Đảng • ${c1} câu / 15 phút`;
+        azotaHp1.textContent = `Đường lối quốc phòng và an ninh của Đảng • ${c1} câu / Tùy chọn giờ`;
       }
       const azotaHp2 = document.getElementById('azota-hp2-meta');
       if (azotaHp2 && c2 > 0) {
-        azotaHp2.textContent = `Công tác quốc phòng và an ninh • ${c2} câu / 15 phút`;
+        azotaHp2.textContent = `Công tác quốc phòng và an ninh • ${c2} câu / Tùy chọn giờ`;
+      }
+
+      const mKtmt = getModuleData('ktmt');
+      const cKtmt = mKtmt && Array.isArray(mKtmt.questions) ? mKtmt.questions.length : 0;
+      const chKtmt = mKtmt && Array.isArray(mKtmt.chapters) ? mKtmt.chapters.length : 0;
+      if (cKtmt > 0) {
+        const homeQuizBadge = document.getElementById('ktmt-home-quiz-badge');
+        const viewQuizBadge = document.getElementById('ktmt-quiz-stats-badge');
+        const azotaKtmt = document.getElementById('azota-ktmt-meta');
+        if (homeQuizBadge) homeQuizBadge.textContent = `${cKtmt} câu thi thử`;
+        if (viewQuizBadge) viewQuizBadge.textContent = `${cKtmt} câu hỏi • ${chKtmt} chuyên đề`;
+        if (azotaKtmt) azotaKtmt.textContent = `Đề cương Chương 1 – Chương 4 • ${cKtmt} câu / Tùy chọn giờ`;
+        renderKtmtChapters();
       }
 
       const knmTopics = getSoftSkillsTopics();
